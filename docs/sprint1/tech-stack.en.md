@@ -4,7 +4,7 @@
 
 Required by the assignment (report item 4: technologies used and their purpose). Constraints from the assignment: **freely accessible technologies/languages/platforms** (because of the user profile of AMAPs), **REST design**, and choices that do not limit good development practice, architecture or the final solution. Choices must be justified.
 
-**Status: main choices decided in the planning meeting of 3 December 2026** (see [planning-meeting-agenda](scrum/planning-meeting-agenda.en.md), section 4): Python (backend), MongoDB (database), React (frontend), in-app notifications for the demo, English interface with a Portuguese translation, OpenAPI/Swagger for the API documentation, product images stored in the GitHub repository. The reasoning for each choice was not recorded in the meeting notes and is to be added here before the report.
+**Status: main choices decided in the planning meeting of 3 December 2026** (see [planning-meeting-agenda](scrum/03_12/planning-meeting-agenda.en.md), section 4): Python (backend), MongoDB (database), React (frontend), in-app notifications for the demo, English interface with a Portuguese translation, OpenAPI/Swagger for the API documentation, product images stored in the GitHub repository. The reasoning for each choice was not recorded in the meeting notes and is to be added here before the report.
 
 ## Decisions to take
 

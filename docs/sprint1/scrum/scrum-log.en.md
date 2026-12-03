@@ -18,9 +18,9 @@ Evidence of the Scrum process required by the assignment ([assignment](../../ass
 |---|---|
 | Date | 3 December 2026 (35 min) |
 | Participants | Joana Rocha, Bendik Halstensen, Rodrigo Monteiro |
-| Sprint goal | Not recorded in the meeting; proposal in [sprint-planning](sprint-planning.en.md) |
-| Stories committed and owners | US7 ignored in the meeting, then added back by Joana (all 7 stories in scope); owners to be fixed (see open points in [planning-meeting-agenda](planning-meeting-agenda.en.md)) |
-| Decisions and reasoning | See [planning-meeting-agenda](planning-meeting-agenda.en.md) (decisions column). Reasoning was not recorded in the meeting notes and is to be added |
+| Sprint goal | Not recorded in the meeting; proposal in [sprint-planning](03_12/sprint-planning.en.md) |
+| Stories committed and owners | US7 ignored in the meeting, then added back by Joana (all 7 stories in scope); owners to be fixed (see open points in [planning-meeting-agenda](03_12/planning-meeting-agenda.en.md)) |
+| Decisions and reasoning | See [planning-meeting-agenda](03_12/planning-meeting-agenda.en.md) (decisions column). Reasoning was not recorded in the meeting notes and is to be added |
 
 ## Daily scrums
 

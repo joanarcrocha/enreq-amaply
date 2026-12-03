@@ -2,11 +2,11 @@
 
 [Português](sprint-planning.pt.md)
 
-**Update after the meeting of 3 December 2026: Joana and Bendik switch the stories proposed for each, and US7 is back in scope as a committed story (the "Stretch" row below is superseded); see [planning-meeting-agenda](planning-meeting-agenda.en.md). Status of this proposal: prepared on 3 December 2026, not yet agreed by the team. It is not a record of a held meeting; the meeting itself is recorded in [scrum-log](scrum-log.en.md) once it happens.** Hour figures are estimates by the author of this proposal, to be revised by the team. Individual availability has not been collected and must be confirmed before the distribution is final.
+**Update after the meeting of 3 December 2026: Joana and Bendik switch the stories proposed for each, and US7 is back in scope as a committed story (the "Stretch" row below is superseded); see [planning-meeting-agenda](planning-meeting-agenda.en.md). Status of this proposal: prepared on 3 December 2026, not yet agreed by the team. It is not a record of a held meeting; the meeting itself is recorded in [scrum-log](../scrum-log.en.md) once it happens.** Hour figures are estimates by the author of this proposal, to be revised by the team. Individual availability has not been collected and must be confirmed before the distribution is final.
 
 ## Context and capacity
 
-The assignment foresees groups of 4 or 5 students ([assignment](../../assignment/engreq_tp2_2026_27_sprint1.pdf), section 1.1). The group has 3, so the same scope falls on fewer people: with 5 members each would carry about 20% of the work, with 3 each carries about 33%, which is 67% more per person. The proposal therefore (1) protects the critical path, (2) separates what is committed from what is a stretch goal, and (3) keeps the load equal between members. It is advisable to tell the lecturer that the group has 3 members and to ask whether the expected scope is adjusted; this is not assumed here.
+The assignment foresees groups of 4 or 5 students ([assignment](../../../assignment/engreq_tp2_2026_27_sprint1.pdf), section 1.1). The group has 3, so the same scope falls on fewer people: with 5 members each would carry about 20% of the work, with 3 each carries about 33%, which is 67% more per person. The proposal therefore (1) protects the critical path, (2) separates what is committed from what is a stretch goal, and (3) keeps the load equal between members. It is advisable to tell the lecturer that the group has 3 members and to ask whether the expected scope is adjusted; this is not assumed here.
 
 Sprint: 23 November to 13 December 2026. Planning date: to be recorded.
 
@@ -18,9 +18,9 @@ Deliver a working end-to-end flow (catalogue, period, offer, subscription, deliv
 
 | Level | Stories | Rationale |
 |---|---|---|
-| Committed | Enabler, S1-US1, S1-US2, S1-US3, S1-US4, S1-US6, S1-US5 | MVP and MVI1 of the [story mapping](../story-mapping.en.md): they form the core flow. |
+| Committed | Enabler, S1-US1, S1-US2, S1-US3, S1-US4, S1-US6, S1-US5 | MVP and MVI1 of the [story mapping](../../story-mapping.en.md): they form the core flow. |
 | Stretch | S1-US7 | MVI2; only reads data produced by the other stories, so it can be simplified or dropped without breaking the flow. |
-| Minimum for S1-US5 | Calculation with carried-over balance, no exceptions | It is the most complex rule; the exact rules depend on the client (see [backlog](../backlog.en.md), open points). |
+| Minimum for S1-US5 | Calculation with carried-over balance, no exceptions | It is the most complex rule; the exact rules depend on the client (see [backlog](../../backlog.en.md), open points). |
 
 ## Distribution (proposal)
 
@@ -61,4 +61,4 @@ Total owned: 135.25 h (45.1 h on average) plus 6 h of shared meetings per member
 
 - Availability of each member until 13 December.
 - Agreement with the distribution, the commitment level and the Enabler story.
-- Stack (see [tech-stack](../tech-stack.en.md)).
+- Stack (see [tech-stack](../../tech-stack.en.md)).

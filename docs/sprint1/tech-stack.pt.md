@@ -4,7 +4,7 @@
 
 Exigido pelo enunciado (relatório, ponto 4: tecnologias utilizadas e respetivo propósito). Restrições do enunciado: **tecnologias/linguagens/plataformas de livre acesso** (devido ao perfil dos utilizadores das AMAP), **design REST**, e escolhas que não limitem as boas práticas, a arquitetura ou a solução final. As escolhas têm de ser justificadas.
 
-**Estado: principais escolhas decididas na reunião de planning de 3 de dezembro de 2026** (ver [planning-meeting-agenda](scrum/planning-meeting-agenda.pt.md), secção 4): Python (backend), MongoDB (base de dados), React (frontend), notificações na aplicação para a demonstração, interface em inglês com tradução para português, OpenAPI/Swagger para a documentação da API, imagens dos produtos guardadas no repositório do GitHub. O raciocínio de cada escolha não ficou nas notas da reunião e está por acrescentar aqui antes do relatório.
+**Estado: principais escolhas decididas na reunião de planning de 3 de dezembro de 2026** (ver [planning-meeting-agenda](scrum/03_12/planning-meeting-agenda.pt.md), secção 4): Python (backend), MongoDB (base de dados), React (frontend), notificações na aplicação para a demonstração, interface em inglês com tradução para português, OpenAPI/Swagger para a documentação da API, imagens dos produtos guardadas no repositório do GitHub. O raciocínio de cada escolha não ficou nas notas da reunião e está por acrescentar aqui antes do relatório.
 
 ## Decisões a tomar
 

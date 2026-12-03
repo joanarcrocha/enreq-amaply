@@ -14,8 +14,8 @@ Build the first increment of the AMAP/CSA platform (FAIR Software Solutions; pil
 |---|---|---|
 | [backlog](backlog.en.md) | Product backlog, owners, estimates, dependencies, traceability to the SRS | Process; report 5(a) |
 | [story-mapping](story-mapping.en.md) | MVP / MVI1 / MVI2 / Backlog and written justification per story | Report 5(b), 5(c) |
-| [planning-meeting-agenda](scrum/planning-meeting-agenda.en.md) | Decisions to take in the team meeting, with proposals and client questions | Process (Scrum) |
-| [sprint-planning](scrum/sprint-planning.en.md) | Proposal of commitment, distribution of work and order (3 members) | Process (Scrum) |
+| [planning-meeting-agenda](scrum/03_12/planning-meeting-agenda.en.md) | Decisions to take in the team meeting, with proposals and client questions | Process (Scrum) |
+| [sprint-planning](scrum/03_12/sprint-planning.en.md) | Proposal of commitment, distribution of work and order (3 members) | Process (Scrum) |
 | [scrum-log](scrum/scrum-log.en.md) | Sprint planning, daily scrums, sprint review, retrospective | Process (Scrum) |
 | [tech-stack](tech-stack.en.md) | Technology decisions and purpose | Report 4 |
 | [architecture](architecture.en.md) | Component diagram, domain model, activity diagrams (checklist) | Report 2, 3 |

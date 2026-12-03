@@ -2,7 +2,7 @@
 
 [English](planning-meeting-agenda.en.md)
 
-Documento de trabalho para a reunião da equipa. A coluna "Decisão" é preenchida durante a reunião e o resultado é depois copiado para o [scrum-log](scrum-log.pt.md). Propostas relacionadas: [sprint-planning](sprint-planning.pt.md), [backlog](../backlog.pt.md), [story-mapping](../story-mapping.pt.md), [tech-stack](../tech-stack.pt.md). Prazo: 13 de dezembro de 2026.
+Documento de trabalho para a reunião da equipa. A coluna "Decisão" é preenchida durante a reunião e o resultado é depois copiado para o [scrum-log](../scrum-log.pt.md). Propostas relacionadas: [sprint-planning](sprint-planning.pt.md), [backlog](../../backlog.pt.md), [story-mapping](../../story-mapping.pt.md), [tech-stack](../../tech-stack.pt.md). Prazo: 13 de dezembro de 2026.
 
 Data da reunião: 3 de dezembro de 2026  Presentes: 3 (todo o grupo)  Duração: 35 min
 
@@ -19,7 +19,7 @@ Data da reunião: 3 de dezembro de 2026  Presentes: 3 (todo o grupo)  Duração:
 | N.º | Decisão | Proposta | Decisão |
 |---|---|---|---|
 | 2.1 | Manter a história Habilitador (autenticação, papéis, multi-AMAP) no backlog | Sim: todas as histórias precisam de um utilizador autenticado com papel | Sim, a história Habilitador mantém-se |
-| 2.2 | Story mapping | MVP: Habilitador, US1 a US4. MVI1: US6, US5. MVI2: US7. Justificação em [story-mapping](../story-mapping.pt.md) | Não relevante (sem decisão necessária) |
+| 2.2 | Story mapping | MVP: Habilitador, US1 a US4. MVI1: US6, US5. MVI2: US7. Justificação em [story-mapping](../../story-mapping.pt.md) | Não relevante (sem decisão necessária) |
 | 2.3 | Nível de compromisso | Compromisso: todas menos a US7. A US7 é meta adicional | A US7 foi ignorada na reunião e voltou a entrar depois, por decisão da Joana (3 de dezembro de 2026): as 7 histórias estão no âmbito; divisão por elemento a fixar |
 | 2.4 | Versão mínima da US5 se o tempo faltar | Cálculo com saldo transitado, sem exceções | Não relevante (sem decisão necessária) |
 | 2.5 | Confirmar que o "coordinator" do SRS é o "Gestor da AMAP" do enunciado | Sim, a validar com o cliente | Confirmado: coordinator é o Gestor da AMAP |
@@ -80,8 +80,8 @@ Decidir a data (proposta: nos próximos 3 dias, porque as US3, US4, US5 e US7 de
 
 ## 7. Encerramento (5 min)
 
-- Registar decisões e pontos em aberto no [scrum-log](scrum-log.pt.md) (secção de planning) e atualizar os responsáveis no [backlog](../backlog.pt.md).
-- Preencher a stack em [tech-stack](../tech-stack.pt.md).
+- Registar decisões e pontos em aberto no [scrum-log](../scrum-log.pt.md) (secção de planning) e atualizar os responsáveis no [backlog](../../backlog.pt.md).
+- Preencher a stack em [tech-stack](../../tech-stack.pt.md).
 - Próximo daily scrum: 5 de dezembro de 2026
 
 ## Resultado da reunião com o cliente (secção 6)

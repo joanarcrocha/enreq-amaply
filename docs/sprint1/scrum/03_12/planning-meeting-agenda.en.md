@@ -2,7 +2,7 @@
 
 [Português](planning-meeting-agenda.pt.md)
 
-Working document for the team meeting. The "Decision" column is filled in during the meeting and the outcome is then copied to [scrum-log](scrum-log.en.md). Related proposals: [sprint-planning](sprint-planning.en.md), [backlog](../backlog.en.md), [story-mapping](../story-mapping.en.md), [tech-stack](../tech-stack.en.md). Deadline: 13 December 2026.
+Working document for the team meeting. The "Decision" column is filled in during the meeting and the outcome is then copied to [scrum-log](../scrum-log.en.md). Related proposals: [sprint-planning](sprint-planning.en.md), [backlog](../../backlog.en.md), [story-mapping](../../story-mapping.en.md), [tech-stack](../../tech-stack.en.md). Deadline: 13 December 2026.
 
 Meeting date: 3 December 2026  Attendees: 3 (the whole group)  Duration: 35 min
 
@@ -19,7 +19,7 @@ Meeting date: 3 December 2026  Attendees: 3 (the whole group)  Duration: 35 min
 | # | Decision | Proposal | Decision |
 |---|---|---|---|
 | 2.1 | Keep the Enabler story (authentication, roles, multi-AMAP) in the backlog | Yes: every story needs a signed-in user with a role | Yes, the Enabler story stays |
-| 2.2 | Story mapping | MVP: Enabler, US1 to US4. MVI1: US6, US5. MVI2: US7. Rationale in [story-mapping](../story-mapping.en.md) | Not relevant (no decision needed) |
+| 2.2 | Story mapping | MVP: Enabler, US1 to US4. MVI1: US6, US5. MVI2: US7. Rationale in [story-mapping](../../story-mapping.en.md) | Not relevant (no decision needed) |
 | 2.3 | Commitment level | Committed: all except US7. US7 is a stretch goal | US7 was ignored in the meeting and added back afterwards by Joana (3 December 2026): all 7 stories are in scope; split per member to be fixed |
 | 2.4 | Minimum version of US5 if time runs short | Calculation with carried-over balance, no exceptions | Not relevant (no decision needed) |
 | 2.5 | Confirm the SRS role "coordinator" is the assignment's "AMAP manager" | Yes, to be validated with the client | Confirmed: coordinator is the AMAP manager |
@@ -80,8 +80,8 @@ Decide the date (proposal: within the next 3 days, because US3, US4, US5 and US7
 
 ## 7. Closing (5 min)
 
-- Record decisions and open points in [scrum-log](scrum-log.en.md) (planning section) and update the owners in [backlog](../backlog.en.md).
-- Fill in the stack in [tech-stack](../tech-stack.en.md).
+- Record decisions and open points in [scrum-log](../scrum-log.en.md) (planning section) and update the owners in [backlog](../../backlog.en.md).
+- Fill in the stack in [tech-stack](../../tech-stack.en.md).
 - Next daily scrum: 5 December 2026
 
 ## Client meeting (section 6) outcome

@@ -2,11 +2,11 @@
 
 [English](sprint-planning.en.md)
 
-**Atualização após a reunião de 3 de dezembro de 2026: a Joana e o Bendik trocam as histórias propostas para cada um, e a US7 volta ao âmbito como história de compromisso (a linha "Meta adicional" abaixo fica superada); ver [planning-meeting-agenda](planning-meeting-agenda.pt.md). Estado desta proposta: preparada a 3 de dezembro de 2026, ainda não acordada pela equipa. Não é o registo de uma reunião realizada; a reunião em si é registada no [scrum-log](scrum-log.pt.md) quando acontecer.** As horas são estimativas de quem preparou a proposta, a rever pela equipa. A disponibilidade individual ainda não foi recolhida e tem de ser confirmada antes de a distribuição ficar final.
+**Atualização após a reunião de 3 de dezembro de 2026: a Joana e o Bendik trocam as histórias propostas para cada um, e a US7 volta ao âmbito como história de compromisso (a linha "Meta adicional" abaixo fica superada); ver [planning-meeting-agenda](planning-meeting-agenda.pt.md). Estado desta proposta: preparada a 3 de dezembro de 2026, ainda não acordada pela equipa. Não é o registo de uma reunião realizada; a reunião em si é registada no [scrum-log](../scrum-log.pt.md) quando acontecer.** As horas são estimativas de quem preparou a proposta, a rever pela equipa. A disponibilidade individual ainda não foi recolhida e tem de ser confirmada antes de a distribuição ficar final.
 
 ## Contexto e capacidade
 
-O enunciado prevê grupos de 4 ou 5 alunos ([enunciado](../../assignment/engreq_tp2_2026_27_sprint1.pdf), secção 1.1). O grupo tem 3, pelo que o mesmo âmbito recai sobre menos pessoas: com 5 elementos cada um assumiria cerca de 20% do trabalho, com 3 assume cerca de 33%, ou seja, mais 67% por pessoa. A proposta (1) protege o caminho crítico, (2) separa o que é compromisso do que é meta adicional e (3) mantém a carga igual entre elementos. É aconselhável informar o docente de que o grupo tem 3 elementos e perguntar se o âmbito esperado é ajustado; isso não é assumido aqui.
+O enunciado prevê grupos de 4 ou 5 alunos ([enunciado](../../../assignment/engreq_tp2_2026_27_sprint1.pdf), secção 1.1). O grupo tem 3, pelo que o mesmo âmbito recai sobre menos pessoas: com 5 elementos cada um assumiria cerca de 20% do trabalho, com 3 assume cerca de 33%, ou seja, mais 67% por pessoa. A proposta (1) protege o caminho crítico, (2) separa o que é compromisso do que é meta adicional e (3) mantém a carga igual entre elementos. É aconselhável informar o docente de que o grupo tem 3 elementos e perguntar se o âmbito esperado é ajustado; isso não é assumido aqui.
 
 Sprint: 23 de novembro a 13 de dezembro de 2026. Data do planning: a registar.
 
@@ -18,9 +18,9 @@ Entregar um fluxo funcional de ponta a ponta (catálogo, período, oferta, subsc
 
 | Nível | Histórias | Justificação |
 |---|---|---|
-| Compromisso | Habilitador, S1-US1, S1-US2, S1-US3, S1-US4, S1-US6, S1-US5 | MVP e MVI1 do [story mapping](../story-mapping.pt.md): formam o fluxo principal. |
+| Compromisso | Habilitador, S1-US1, S1-US2, S1-US3, S1-US4, S1-US6, S1-US5 | MVP e MVI1 do [story mapping](../../story-mapping.pt.md): formam o fluxo principal. |
 | Meta adicional | S1-US7 | MVI2; apenas lê dados produzidos pelas outras histórias, por isso pode ser simplificada ou abandonada sem quebrar o fluxo. |
-| Mínimo da S1-US5 | Cálculo com saldo transitado, sem exceções | É a regra mais complexa; as regras exatas dependem do cliente (ver [backlog](../backlog.pt.md), pontos em aberto). |
+| Mínimo da S1-US5 | Cálculo com saldo transitado, sem exceções | É a regra mais complexa; as regras exatas dependem do cliente (ver [backlog](../../backlog.pt.md), pontos em aberto). |
 
 ## Distribuição (proposta)
 
@@ -61,4 +61,4 @@ Total atribuído: 135,25 h (média de 45,1 h) mais 6 h de reuniões partilhadas 
 
 - Disponibilidade de cada elemento até 13 de dezembro.
 - Acordo com a distribuição, o nível de compromisso e a história Habilitador.
-- Stack (ver [tech-stack](../tech-stack.pt.md)).
+- Stack (ver [tech-stack](../../tech-stack.pt.md)).
