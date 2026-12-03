@@ -42,7 +42,8 @@ The full assignment is in [docs/assignment](docs/assignment/engreq_tp1_2026_27_v
 │   ├── assignment/    Assignment statement
 │   ├── elicitation/   Session notes and synthesis of gathered requirements
 │   ├── process/       Planning, session log and task tracking
-│   └── srs/           SRS document (draft and final versions)
+│   ├── srs/           SRS document (draft and final versions)
+│   └── sprint1/       Assignment 2 (Sprint 1): backlog, story mapping, Scrum log, report outline
 └── artefacts/         Models, diagrams, prototypes and other supporting artefacts
 ```
 
@@ -51,7 +52,8 @@ The full assignment is in [docs/assignment](docs/assignment/engreq_tp1_2026_27_v
 | `docs/elicitation` | Everything coming from stakeholders and documentary research | [session-notes.en.md](docs/elicitation/session-notes.en.md), [open-questions.en.md](docs/elicitation/open-questions.en.md) |
 | `docs/process` | Evidence of the method followed, required by the assignment | [planning.en.md](docs/process/planning.en.md), [session-log.en.md](docs/process/session-log.en.md) |
 | `docs/srs` | Final specification | to be created |
-| `artefacts` | Diagrams, process models, prototypes | to be created |
+| `docs/sprint1` | Assignment 2, Sprint 1 (23 Nov to 13 Dec 2026) | [README](docs/sprint1/README.en.md) |
+| `artefacts` | Diagrams, process models, prototypes (Sprint 1 in `artefacts/sprint1`) | to be created |
 
 ## Language policy
 

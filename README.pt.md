@@ -42,6 +42,7 @@ O enunciado completo está em [docs/assignment](docs/assignment/engreq_tp1_2026_
 │   ├── assignment/    Enunciado do trabalho
 │   ├── elicitation/   Notas das sessões e síntese dos requisitos recolhidos
 │   ├── process/       Planeamento, registo de sessões e acompanhamento de tarefas
+│   ├── sprint1/       Trabalho 2 (Sprint 1): backlog, story mapping, registo Scrum, estrutura do relatório
 │   └── srs/           Documento SRS (versão em construção e versão final)
 └── artefacts/         Modelos, diagramas, protótipos e outros artefactos de apoio
 ```
@@ -51,7 +52,8 @@ O enunciado completo está em [docs/assignment](docs/assignment/engreq_tp1_2026_
 | `docs/elicitation` | Tudo o que vem dos stakeholders e da pesquisa documental | [session-notes.pt.md](docs/elicitation/session-notes.pt.md), [open-questions.pt.md](docs/elicitation/open-questions.pt.md) |
 | `docs/process` | Evidência do método seguido, exigida pelo enunciado | [planning.pt.md](docs/process/planning.pt.md), [session-log.pt.md](docs/process/session-log.pt.md) |
 | `docs/srs` | Especificação final | por criar |
-| `artefacts` | Diagramas, modelos de processos, protótipos | por criar |
+| `docs/sprint1` | Trabalho 2, Sprint 1 (23 nov a 13 dez 2026) | [README](docs/sprint1/README.pt.md) |
+| `artefacts` | Diagramas, modelos de processos, protótipos (Sprint 1 em `artefacts/sprint1`) | por criar |
 
 ## Política de língua
 

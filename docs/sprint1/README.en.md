@@ -1,0 +1,34 @@
+# Sprint 1 (Practical Assignment 2)
+
+[Português](README.pt.md)
+
+Index of the Sprint 1 work. Source: [assignment](../assignment/engreq_tp2_2026_27_sprint1.pdf) (version 1.0, 23 November 2026). Sprint 1 runs from **23 November to 13 December 2026**; Sprint 2 from 14 December to 10 January.
+
+## Assignment summary
+
+Build the first increment of the AMAP/CSA platform (FAIR Software Solutions; pilot: AMAP Porto) using Scrum, story mapping and a product backlog. Technologies must be freely accessible and justified; the solution must follow REST design principles; non-functional requirements come from the submitted SRS plus stakeholder feedback. The group is the same as in Assignment 1 (3 students).
+
+## Documents
+
+| Document | Purpose | Assignment item |
+|---|---|---|
+| [backlog](backlog.en.md) | Product backlog, owners, estimates, dependencies, traceability to the SRS | Process; report 5(a) |
+| [story-mapping](story-mapping.en.md) | MVP / MVI1 / MVI2 / Backlog and written justification per story | Report 5(b), 5(c) |
+| [scrum-log](scrum-log.en.md) | Sprint planning, daily scrums, sprint review, retrospective | Process (Scrum) |
+| [tech-stack](tech-stack.en.md) | Technology decisions and purpose | Report 4 |
+| [architecture](architecture.en.md) | Component diagram, domain model, activity diagrams (checklist) | Report 2, 3 |
+| [nfr-tracking](nfr-tracking.en.md) | Non-functional requirements and how each is met | Report 6 |
+| [report-outline](report-outline.en.md) | Outline of the final report with status per section | All report items |
+
+Diagram sources go in `artefacts/sprint1/`; application code in `app/` (created once the stack is decided, see [tech-stack](tech-stack.en.md)).
+
+## Deliverables checklist
+
+- [ ] Working application covering the 7 user stories (as far as the sprint allows)
+- [ ] Report with the six items above
+- [ ] Evidence of Scrum ceremonies (planning, dailies, review)
+- [ ] Sprint review with product owner and client
+
+## Rules
+
+The repository rules apply: everything in English and Portuguese with mirrored files, and every decision, estimate and priority states its source and reasoning. Unknown facts are marked "to be confirmed" and never invented.

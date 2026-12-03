@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{array,longtable}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lastpage}
+\usepackage{soul}
+
+\definecolor{hdr}{HTML}{1F4E79}
+\definecolor{accent}{HTML}{2E75B6}
+\sethlcolor{yellow}
+\newcommand{\tofill}[1]{\hl{TO FILL: #1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.25}
+\urlstyle{same}
+
+% Section template per user story (assignment, item 5)
+\newcommand{\userstory}[3]{%
+  \subsection{#1: #2}
+  \textbf{Assignment statement:} #3
+
+  \subsubsection*{Owner}
+  \tofill{group member responsible for this story}
+
+  \subsubsection*{Story mapping}
+  \tofill{MVP, MVI1, MVI2 or Backlog}
+
+  \subsubsection*{Prioritisation rationale}
+  \tofill{detailed written justification, with dependencies and value for the client (not applicable to Backlog)}
+
+  \subsubsection*{Application screens}
+  \tofill{screenshots with caption and interpretation}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small amaply: Sprint 1 Report}
+\lfoot{\small ENGREQ TP2 2026/2027}
+\rfoot{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{pdftitle={amaply - Sprint 1 Report},pdfauthor={Joana Rocha, Bendik Halstensen, Rodrigo Monteiro}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\large ISEP, Master's in Informatics Engineering\par}
+{\large Requirements Engineering (ENGREQ), Practical Assignment No. 2\par}
+\vspace{3cm}
+{\Huge\bfseries\color{hdr} amaply\par}
+\vspace{0.6cm}
+{\LARGE Sprint 1 Report\par}
+\vspace{3cm}
+{\large Joana Rocha (1211652)\par}
+\vspace{0.15cm}
+{\large Bendik Halstensen (1260122)\par}
+\vspace{0.15cm}
+{\large Rodrigo Monteiro (1260551)\par}
+\vspace{0.3cm}
+{\large 2026/2027\par}
+\vfill
+{\small Repository: \url{https://github.com/joanarcrocha/enreq-amaply}\par}
+\end{titlepage}
+
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+\input{sections/01-ai-usage}
+\input{sections/02-architecture}
+\input{sections/03-activity-diagrams}
+\input{sections/04-technologies}
+\input{sections/05-user-stories}
+\input{sections/06-rnf}
+
+\end{document}

@@ -1,0 +1,23 @@
+# Product backlog (Sprint 1)
+
+[Português](backlog.pt.md)
+
+Source of the stories: [assignment](../assignment/engreq_tp2_2026_27_sprint1.pdf), section 1.3. The traceability column links each story to the SRS requirements and backlog items ([SRS](../srs/latex/amaply-srs.tex), Sections 3 and 11). **Mapping and estimates are drafts to be confirmed by the team; nothing here has been validated with the client yet.**
+
+Roles: **Producer**, **Co-producer**, **AMAP manager** (called "Gestor" in the assignment and "coordinator" in the SRS; to be confirmed as the same role).
+
+| ID | Story (short) | Role | Depends on | SRS trace (draft) | Owner | Estimate | Status |
+|---|---|---|---|---|---|---|---|
+| S1-US1 | Define product catalogue (simple and composite products: name, description, photo, reference price, delivery units) | Producer | Accounts/roles | FR-19, FR-20, FR-21 (US-12, US-13) | TBD | TBD | To do |
+| S1-US2 | Define subscription period (start/end, delivery dates) and notify producers automatically | AMAP manager | Accounts/roles | FR-17, FR-18 (US-11), FR-30 (US-19) | TBD | TBD | To do |
+| S1-US3 | Create offer in the period (dates, products from catalogue, payment methods and instalments) | Producer | S1-US1, S1-US2 | FR-19, FR-20, FR-42 (US-12, US-24) | TBD | TBD | To do |
+| S1-US4 | Subscribe to the offer (products, quantities per date, payment method and instalments) | Co-producer | S1-US3 | FR-24, FR-25 (US-14, US-15) | TBD | TBD | To do |
+| S1-US5 | Calculate amounts payable by co-producers and receivable by producers, carrying over balances from previous periods | AMAP manager | S1-US4, S1-US6 | FR-38, FR-39, FR-41, FR-45 (US-23, US-24, US-26) | TBD | TBD | To do |
+| S1-US6 | Record delivery, adjusting quantities against the subscription (positive and negative) | Producer | S1-US4 | FR-28, FR-35, FR-36 (US-18, US-22) | TBD | TBD | To do |
+| S1-US7 | View KPIs: value delivered per producer, per delivery and per period; average value subscribed per co-producer per delivery and per period | AMAP manager | S1-US5, S1-US6 | FR-55 (US-33), to be confirmed | TBD | TBD | To do |
+| Enabler | Authentication and roles (Producer, Co-producer, AMAP manager), multi-AMAP data model | All | None | FR-01, FR-02 (US-01) | TBD | TBD | To do |
+
+Notes:
+- The Enabler is not a story in the assignment. It is listed because every story needs a signed-in user with a role; including it is a team decision to be recorded in [scrum-log](scrum-log.en.md).
+- Dependencies come from the data each story needs (a subscription needs an offer, an offer needs a catalogue and a period, a delivery needs a subscription). S1-US5 also depends on S1-US6 because balances use delivered quantities (to be confirmed with the client).
+- Open points to validate with the client: whether notifications in S1-US2 are e-mail, in-app or both; payment methods and instalment rules; how "balance carried over" is defined; the exact KPI formulas.
