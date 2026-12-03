@@ -18,6 +18,6 @@ Roles: **Producer**, **Co-producer**, **AMAP manager** (called "Gestor" in the a
 | Enabler | Authentication and roles (Producer, Co-producer, AMAP manager), multi-AMAP data model | All | None | FR-01, FR-02 (US-01) | TBD | TBD | To do |
 
 Notes:
-- The Enabler is not a story in the assignment. It is listed because every story needs a signed-in user with a role; including it is a team decision to be recorded in [scrum-log](scrum-log.en.md).
+- The Enabler is not a story in the assignment. It is listed because every story needs a signed-in user with a role; including it is a team decision to be recorded in [scrum-log](scrum/scrum-log.en.md).
 - Dependencies come from the data each story needs (a subscription needs an offer, an offer needs a catalogue and a period, a delivery needs a subscription). S1-US5 also depends on S1-US6 because balances use delivered quantities (to be confirmed with the client).
 - Open points to validate with the client: whether notifications in S1-US2 are e-mail, in-app or both; payment methods and instalment rules; how "balance carried over" is defined; the exact KPI formulas.

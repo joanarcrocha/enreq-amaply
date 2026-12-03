@@ -18,6 +18,6 @@ Papéis: **Produtor**, **Co-produtor**, **Gestor da AMAP** ("coordinator" no SRS
 | Habilitador | Autenticação e papéis (Produtor, Co-produtor, Gestor da AMAP), modelo de dados multi-AMAP | Todos | Nenhuma | FR-01, FR-02 (US-01) | A definir | A definir | Por fazer |
 
 Notas:
-- O Habilitador não é uma história do enunciado. Está listado porque todas as histórias precisam de um utilizador autenticado com papel; incluí-lo é uma decisão da equipa a registar no [scrum-log](scrum-log.pt.md).
+- O Habilitador não é uma história do enunciado. Está listado porque todas as histórias precisam de um utilizador autenticado com papel; incluí-lo é uma decisão da equipa a registar no [scrum-log](scrum/scrum-log.pt.md).
 - As dependências resultam dos dados que cada história precisa (uma subscrição precisa de uma oferta, uma oferta de um catálogo e de um período, uma entrega de uma subscrição). A S1-US5 depende também da S1-US6 porque os saldos usam as quantidades entregues (a confirmar com o cliente).
 - Pontos em aberto a validar com o cliente: se as notificações da S1-US2 são por e-mail, na aplicação ou ambas; formas de pagamento e regras de fracionamento; como se define "saldo transitado"; as fórmulas exatas dos KPIs.
