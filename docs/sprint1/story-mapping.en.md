@@ -23,10 +23,10 @@ For each story the final report needs: owner, release, written justification and
 
 | Story | Owner | Release | Final justification | Screenshots |
 |---|---|---|---|---|
-| S1-US1 | TBD | MVP (draft) | To write | Pending |
-| S1-US2 | TBD | MVP (draft) | To write | Pending |
-| S1-US3 | TBD | MVP (draft) | To write | Pending |
-| S1-US4 | TBD | MVP (draft) | To write | Pending |
-| S1-US5 | TBD | MVI1 (draft) | To write | Pending |
-| S1-US6 | TBD | MVI1 (draft) | To write | Pending |
-| S1-US7 | TBD | MVI2 (draft) | To write | Pending |
+| S1-US1 | Bendik | MVP (draft) | To write | Pending |
+| S1-US2 | Rodrigo | MVP (draft) | To write | Pending |
+| S1-US3 | Joana | MVP (draft) | To write | Pending |
+| S1-US4 | Rodrigo | MVP (draft) | To write | Pending |
+| S1-US5 | Rodrigo | MVI1 (draft) | To write | Pending |
+| S1-US6 | Bendik | MVI1 (draft) | To write | Pending |
+| S1-US7 | Bendik | MVI2 (draft) | To write | Pending |
