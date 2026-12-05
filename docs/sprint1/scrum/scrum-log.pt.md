@@ -19,7 +19,7 @@ Evidência do processo Scrum exigido pelo enunciado ([enunciado](../../assignmen
 | Data | 3 de dezembro de 2026 (35 min) |
 | Participantes | Joana Rocha, Bendik Halstensen, Rodrigo Monteiro |
 | Objetivo do sprint | Não registado na reunião; proposta em [sprint-planning](03_12/sprint-planning.pt.md) |
-| Histórias assumidas e responsáveis | US7 ignorada na reunião e depois reposta pela Joana (as 7 histórias no âmbito); responsáveis a fixar (ver pontos em aberto em [planning-meeting-agenda](03_12/planning-meeting-agenda.pt.md)) |
+| Histórias assumidas e responsáveis | US7 ignorada na reunião e depois reposta pela Joana (as 7 histórias no âmbito); divisão proposta recalculada a 5 de dezembro de 2026 (Joana: fundações, Habilitador, US3; Bendik: US1, US6, US7; Rodrigo: US2, US4, US5), ainda por acordar com a equipa (ver [planning-meeting-agenda](03_12/planning-meeting-agenda.pt.md), [sprint-planning](03_12/sprint-planning.pt.md)) |
 | Decisões e raciocínio | Ver [planning-meeting-agenda](03_12/planning-meeting-agenda.pt.md) (coluna Decisão). O raciocínio não ficou nas notas da reunião e está por acrescentar |
 
 ## Daily scrums

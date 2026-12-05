@@ -8,14 +8,14 @@ Papéis: **Produtor**, **Co-produtor**, **Gestor da AMAP** ("coordinator" no SRS
 
 | ID | História (resumo) | Papel | Depende de | Rastreio SRS (rascunho) | Responsável | Estimativa | Estado |
 |---|---|---|---|---|---|---|---|
-| S1-US1 | Definir catálogo de produtos (simples e compostos: nome, descrição, fotografia, preço de referência, unidades de entrega) | Produtor | Contas/papéis | FR-19, FR-20, FR-21 (US-12, US-13) | A definir | A definir | Por fazer |
-| S1-US2 | Definir período de subscrição (início/fim, datas de entrega) e notificar produtores automaticamente | Gestor da AMAP | Contas/papéis | FR-17, FR-18 (US-11), FR-30 (US-19) | A definir | A definir | Por fazer |
-| S1-US3 | Criar oferta no período (datas, produtos do catálogo, formas de pagamento e fracionamento) | Produtor | S1-US1, S1-US2 | FR-19, FR-20, FR-42 (US-12, US-24) | A definir | A definir | Por fazer |
-| S1-US4 | Subscrever a oferta (produtos, quantidades por data, forma e fracionamento do pagamento) | Co-produtor | S1-US3 | FR-24, FR-25 (US-14, US-15) | A definir | A definir | Por fazer |
-| S1-US5 | Calcular valores a pagar pelos co-produtores e a receber pelos produtores, com saldos de períodos anteriores | Gestor da AMAP | S1-US4, S1-US6 | FR-38, FR-39, FR-41, FR-45 (US-23, US-24, US-26) | A definir | A definir | Por fazer |
-| S1-US6 | Registar a entrega, ajustando quantidades face ao subscrito (positivas e negativas) | Produtor | S1-US4 | FR-28, FR-35, FR-36 (US-18, US-22) | A definir | A definir | Por fazer |
-| S1-US7 | Consultar KPIs: valor entregue por produtor, por entrega e por período; valor médio subscrito por co-produtor por entrega e por período | Gestor da AMAP | S1-US5, S1-US6 | FR-55 (US-33), a confirmar | A definir | A definir | Por fazer |
-| Habilitador | Autenticação e papéis (Produtor, Co-produtor, Gestor da AMAP), modelo de dados multi-AMAP | Todos | Nenhuma | FR-01, FR-02 (US-01) | A definir | A definir | Por fazer |
+| S1-US1 | Definir catálogo de produtos (simples e compostos: nome, descrição, fotografia, preço de referência, unidades de entrega) | Produtor | Contas/papéis | FR-19, FR-20, FR-21 (US-12, US-13) | Bendik | 12,5 h | Por fazer |
+| S1-US2 | Definir período de subscrição (início/fim, datas de entrega) e notificar produtores automaticamente | Gestor da AMAP | Contas/papéis | FR-17, FR-18 (US-11), FR-30 (US-19) | Rodrigo | 10,5 h | Por fazer |
+| S1-US3 | Criar oferta no período (datas, produtos do catálogo, formas de pagamento e fracionamento) | Produtor | S1-US1, S1-US2 | FR-19, FR-20, FR-42 (US-12, US-24) | Joana | 12,5 h | Por fazer |
+| S1-US4 | Subscrever a oferta (produtos, quantidades por data, forma e fracionamento do pagamento) | Co-produtor | S1-US3 | FR-24, FR-25 (US-14, US-15) | Rodrigo | 12,5 h | Por fazer |
+| S1-US5 | Calcular valores a pagar pelos co-produtores e a receber pelos produtores, com saldos de períodos anteriores | Gestor da AMAP | S1-US4, S1-US6 | FR-38, FR-39, FR-41, FR-45 (US-23, US-24, US-26) | Rodrigo | 14,5 h | Por fazer |
+| S1-US6 | Registar a entrega, ajustando quantidades face ao subscrito (positivas e negativas) | Produtor | S1-US4 | FR-28, FR-35, FR-36 (US-18, US-22) | Bendik | 10,5 h | Por fazer |
+| S1-US7 | Consultar KPIs: valor entregue por produtor, por entrega e por período; valor médio subscrito por co-produtor por entrega e por período | Gestor da AMAP | S1-US5, S1-US6 | FR-55 (US-33), a confirmar | Bendik | 8,5 h | Por fazer |
+| Habilitador | Autenticação e papéis (Produtor, Co-produtor, Gestor da AMAP), modelo de dados multi-AMAP | Todos | Nenhuma | FR-01, FR-02 (US-01) | Joana | 8 h | Por fazer |
 
 Notas:
 - O Habilitador não é uma história do enunciado. Está listado porque todas as histórias precisam de um utilizador autenticado com papel; incluí-lo é uma decisão da equipa a registar no [scrum-log](scrum/scrum-log.pt.md).

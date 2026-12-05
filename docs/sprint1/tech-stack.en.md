@@ -4,24 +4,46 @@
 
 Required by the assignment (report item 4: technologies used and their purpose). Constraints from the assignment: **freely accessible technologies/languages/platforms** (because of the user profile of AMAPs), **REST design**, and choices that do not limit good development practice, architecture or the final solution. Choices must be justified.
 
-**Status: main choices decided in the planning meeting of 3 December 2026** (see [planning-meeting-agenda](scrum/03_12/planning-meeting-agenda.en.md), section 4): Python (backend), MongoDB (database), React (frontend), in-app notifications for the demo, English interface with a Portuguese translation, OpenAPI/Swagger for the API documentation, product images stored in the GitHub repository. The reasoning for each choice was not recorded in the meeting notes and is to be added here before the report.
+**Status: main choices decided in the planning meeting of 3 December 2026** (see [planning-meeting-agenda](scrum/03_12/planning-meeting-agenda.en.md), section 4): Python (backend), MongoDB (database), React (frontend), in-app notifications for the demo, English interface with a Portuguese translation, OpenAPI/Swagger for the API documentation, product images stored in the GitHub repository. The reasoning for each choice was not recorded in the meeting notes; it is added below by the author of this document, and the application skeleton in [app](../../app/README.en.md) implements these choices.
 
-## Decisions to take
+## Decisions
 
-| Area | Options to compare (to be completed by the team) | Criteria | Decision | Justification |
-|---|---|---|---|---|
-| Backend / REST API | TBD | Free licence, team experience, time (about 10 days), REST support | TBD | TBD |
-| Database | TBD | Relational data (periods, offers, subscriptions, balances), free licence | TBD | TBD |
-| Frontend | TBD | Works on smartphone 360 px (NFR-U-03), simple UI for low digital literacy (NFR-U-01) | TBD | TBD |
-| Authentication / roles | TBD | Role-based access (NFR-S-04), password hashing (NFR-S-03) | TBD | TBD |
-| Notifications | TBD | Automatic notification in S1-US2; delivery within 5 min (NFR-P-03) | TBD | TBD |
-| Image storage | TBD | Product photos (S1-US1) | TBD | TBD |
-| API documentation | TBD | REST contract visible to the client | TBD | TBD |
-| Tests / CI | TBD | Time available | TBD | TBD |
-| Version control and board | Git (existing repository) + board TBD | Already in use | Git | Existing repository |
+Source column: **Meeting** = decided in the planning meeting of 3 December 2026 (the reasoning was not recorded there, so the justification below is the technical reasoning of the author of this document); **Proposal** = chosen while building the application skeleton, to be confirmed by the team. Member experience per option was not collected, so it is not used as a criterion here.
+
+| Area | Options compared | Criteria | Decision | Source | Justification |
+|---|---|---|---|---|---|
+| Backend / REST API | Python (FastAPI, Django REST), Node.js, Java, .NET | Free licence, REST support, speed of development (about 10 days) | Python with FastAPI | Meeting (Python); Proposal (FastAPI) | Python was decided in the meeting. FastAPI was chosen because it builds REST endpoints with little code, validates requests with typed models and generates the OpenAPI/Swagger documentation automatically (also a meeting decision). Django REST would need more set-up for the same result. |
+| Database | PostgreSQL, MySQL, SQLite, MongoDB | Free licence, ease of setup, shared by three members | MongoDB (Atlas free tier M0 shared by the team; Docker image for local use) | Meeting | Decided in the meeting. A document database needs no schema migrations while the model is still moving in a short sprint, and Atlas gives the three members one shared database without installing anything. Trade-off: no foreign keys or transactions across tables by default, so integrity of balances and subscriptions (S1-US4, S1-US5) has to be enforced in code. |
+| Frontend | React, Vue, server-rendered pages | Works on a 360 px smartphone (NFR-U-03), simple interface for low digital literacy (NFR-U-01) | React 18 with TypeScript and Vite | Meeting (React); Proposal (TypeScript, Vite) | React decided in the meeting. TypeScript catches mistakes between members' code early; Vite gives a fast development server. The layout is responsive (navigation scrolls horizontally on small screens). |
+| Interface style | UI frameworks (Material UI, Bootstrap, Tailwind), plain CSS | Consistent look, small size, freedom of design | Plain CSS variables, framer-motion for animation, Inter font | Proposal | Requested look (clean, Apple-like, green gradients, animations). Having all colours in one file (`styles.css`) keeps the three members' screens consistent without a framework. Animations respect the "reduce motion" setting. |
+| Language of the interface | Portuguese only, English only, both | SRS localisation requirements | English as reference language, Portuguese translation through i18next, switch in the header | Meeting | The meeting decided English with a translator for Portuguese. i18next keeps the texts in two JSON files, so adding a language or fixing a text does not touch the code. |
+| Authentication / roles | Session cookies, JWT | Role-based access (NFR-S-04), password hashing (NFR-S-03) | JWT (PyJWT) with bcrypt password hashing; role check by a dependency on each endpoint | Proposal | JWT keeps the API stateless, which fits a separate React frontend. bcrypt is a standard slow hash for passwords. The role of each user (producer, co-producer, AMAP manager) and its AMAP are stored on the user, so every story can filter by AMAP (multi-AMAP). |
+| Notifications | E-mail, in-app | Automatic notification in S1-US2; delivery within 5 min (NFR-P-03) | In-app notifications stored in MongoDB, polled by the frontend every 15 s | Meeting (in-app); Proposal (polling) | In-app was decided for the demo. Polling every 15 s is the simplest mechanism and meets the 5 min limit; WebSockets would add complexity without a requirement for it. |
+| Image storage | Local files, database, object storage | Simplicity | Files in the GitHub repository | Meeting | Clarified by Joana after the meeting. The folder and the way the API serves the files are still to be defined with S1-US1. |
+| API documentation | OpenAPI/Swagger | Contract visible to the client | OpenAPI generated by FastAPI, Swagger UI at `/docs` | Meeting | Generated from the code, so it cannot drift from the real endpoints. |
+| Tests / CI | Unit, API, manual | Time available | pytest for the backend (smoke tests now; balance-calculation tests for S1-US5); no CI | Proposal | There is no time to set up CI in a 3-week sprint with 3 members. The frontend build (`npm run build`) is run by hand. |
+| Version control and board | Git + GitHub | Already in use | Git, one branch per story, merge after cross review | Meeting | Existing repository; workflow agreed in the meeting (item 5.2). |
 
 ## Final list (for the report)
 
 | Technology | Version | Purpose | License |
 |---|---|---|---|
-| TBD | | | |
+| Python | 3.11 | Backend language | PSF License |
+| FastAPI | 0.165 | REST API and OpenAPI/Swagger | MIT |
+| Uvicorn | 0.55 | Server that runs the API | BSD-3-Clause |
+| PyMongo | 4.20 | MongoDB driver | Apache-2.0 |
+| PyJWT | 2.15 | Signed access tokens | MIT |
+| bcrypt | 5.1 | Password hashing | Apache-2.0 |
+| pytest | 8 | Backend tests | MIT |
+| MongoDB (Atlas free tier M0, Docker image `mongo:7` locally) | managed by Atlas / 7 | Database | Server Side Public License (free to use); Atlas free tier |
+| React | 18.3 | User interface | MIT |
+| TypeScript | 5.6 | Typed frontend code | Apache-2.0 |
+| Vite | 5.4 | Frontend build and dev server | MIT |
+| React Router | 6.27 | Navigation between screens | MIT |
+| framer-motion | 11 | Animations | MIT |
+| i18next, react-i18next | 23 / 15 | English and Portuguese texts | MIT |
+| Inter (fontsource) | 5 | Interface typeface | SIL Open Font License |
+| Docker Compose | 29 | Local MongoDB | Apache-2.0 |
+| Git, GitHub | | Version control | GPL-2.0 (Git); GitHub is a free-tier service |
+
+Versions are the ones installed in the repository on 5 December 2026 (see `app/backend/requirements.txt` and `app/frontend/package.json`). Licences are stated from the projects' public licence files and should be re-checked before the report is submitted.

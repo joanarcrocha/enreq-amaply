@@ -23,10 +23,10 @@ Para cada história o relatório final precisa de: responsável, release, justif
 
 | História | Responsável | Release | Justificação final | Screenshots |
 |---|---|---|---|---|
-| S1-US1 | A definir | MVP (rascunho) | Por escrever | Pendentes |
-| S1-US2 | A definir | MVP (rascunho) | Por escrever | Pendentes |
-| S1-US3 | A definir | MVP (rascunho) | Por escrever | Pendentes |
-| S1-US4 | A definir | MVP (rascunho) | Por escrever | Pendentes |
-| S1-US5 | A definir | MVI1 (rascunho) | Por escrever | Pendentes |
-| S1-US6 | A definir | MVI1 (rascunho) | Por escrever | Pendentes |
-| S1-US7 | A definir | MVI2 (rascunho) | Por escrever | Pendentes |
+| S1-US1 | Bendik | MVP (rascunho) | Por escrever | Pendentes |
+| S1-US2 | Rodrigo | MVP (rascunho) | Por escrever | Pendentes |
+| S1-US3 | Joana | MVP (rascunho) | Por escrever | Pendentes |
+| S1-US4 | Rodrigo | MVP (rascunho) | Por escrever | Pendentes |
+| S1-US5 | Rodrigo | MVI1 (rascunho) | Por escrever | Pendentes |
+| S1-US6 | Bendik | MVI1 (rascunho) | Por escrever | Pendentes |
+| S1-US7 | Bendik | MVI2 (rascunho) | Por escrever | Pendentes |
