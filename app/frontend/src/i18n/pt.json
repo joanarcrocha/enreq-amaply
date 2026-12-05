@@ -1,0 +1,37 @@
+{
+  "common": { "logout": "Terminar sessão", "open": "Abrir", "language": "Idioma" },
+  "roles": { "producer": "Produtor", "coproducer": "Co-produtor", "coordinator": "Gestor da AMAP" },
+  "login": {
+    "title": "Alimentos frescos, partilhados com justiça.",
+    "subtitle": "Inicie sessão para gerir a sua AMAP.",
+    "email": "Email",
+    "password": "Palavra-passe",
+    "submit": "Iniciar sessão",
+    "error": "Email ou palavra-passe inválidos.",
+    "demo": "Contas de demonstração"
+  },
+  "dashboard": {
+    "greeting": "Olá, {{name}}",
+    "subtitle": "Isto é o que pode fazer hoje.",
+    "empty": "Ainda não há nada para fazer aqui."
+  },
+  "placeholder": {
+    "title": "Brevemente",
+    "text": "Este ecrã é um marcador. É construído pelo responsável no Sprint 1.",
+    "owner": "Responsável"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "none": "Está tudo em dia.",
+    "period_opened": "Foi aberto um novo período de subscrição: {{name}}."
+  },
+  "modules": {
+    "catalogue": { "title": "Catálogo de produtos", "text": "Defina produtos simples e compostos." },
+    "periods": { "title": "Períodos de subscrição", "text": "Defina início, fim e datas de entrega." },
+    "offers": { "title": "Ofertas", "text": "Publique o que oferece num período." },
+    "subscriptions": { "title": "Subscrições", "text": "Escolha produtos, quantidades e pagamento." },
+    "billing": { "title": "Valores", "text": "O que há a pagar e a receber." },
+    "deliveries": { "title": "Entregas", "text": "Registe o que foi entregue." },
+    "kpis": { "title": "Indicadores", "text": "Valor entregue e subscrito." }
+  }
+}
