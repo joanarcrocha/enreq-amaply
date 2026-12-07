@@ -1,6 +1,14 @@
 {
-  "common": { "logout": "Sign out", "open": "Open", "language": "Language" },
-  "roles": { "producer": "Producer", "coproducer": "Co-producer", "coordinator": "AMAP manager" },
+  "common": {
+    "logout": "Sign out",
+    "open": "Open",
+    "language": "Language"
+  },
+  "roles": {
+    "producer": "Producer",
+    "coproducer": "Co-producer",
+    "coordinator": "AMAP manager"
+  },
   "login": {
     "title": "Fresh food, fairly shared.",
     "subtitle": "Sign in to manage your AMAP.",
@@ -26,12 +34,76 @@
     "period_opened": "A new subscription period was opened: {{name}}."
   },
   "modules": {
-    "catalogue": { "title": "Product catalogue", "text": "Define simple and composite products." },
-    "periods": { "title": "Subscription periods", "text": "Set start, end and delivery dates." },
-    "offers": { "title": "Offers", "text": "Publish what you offer in a period." },
-    "subscriptions": { "title": "Subscriptions", "text": "Choose products, quantities and payment." },
-    "billing": { "title": "Amounts", "text": "What is payable and receivable." },
-    "deliveries": { "title": "Deliveries", "text": "Record what was delivered." },
-    "kpis": { "title": "Indicators", "text": "Value delivered and subscribed." }
+    "catalogue": {
+      "title": "Product catalogue",
+      "text": "Define simple and composite products."
+    },
+    "periods": {
+      "title": "Subscription periods",
+      "text": "Set start, end and delivery dates."
+    },
+    "offers": {
+      "title": "Offers",
+      "text": "Publish what you offer in a period."
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "text": "Choose products, quantities and payment."
+    },
+    "billing": {
+      "title": "Amounts",
+      "text": "What is payable and receivable."
+    },
+    "deliveries": {
+      "title": "Deliveries",
+      "text": "Record what was delivered."
+    },
+    "kpis": {
+      "title": "Indicators",
+      "text": "Value delivered and subscribed."
+    }
+  },
+  "catalogue": {
+    "subtitle": "Manage the products you grow and make.",
+    "add": "Add product",
+    "edit": "Edit product",
+    "name": "Name",
+    "kind": "Product type",
+    "simple": "Simple",
+    "composite": "Composite",
+    "description": "Brief description",
+    "price": "Reference price (EUR per delivery unit)",
+    "unit": "Delivery unit",
+    "photo": "Product photograph",
+    "photoHint": "JPEG, PNG or WebP, up to 5 MB and 20 megapixels.",
+    "components": "Reference composition",
+    "compositionHint": "Select simple products. Quantities are optional for seasonal baskets. The reference price is entered separately.",
+    "noComponents": "Create simple products first to add components. A seasonal basket can have variable contents.",
+    "quantity": "Reference quantity (optional)",
+    "variable": "Variable",
+    "save": "Save product",
+    "cancel": "Cancel",
+    "uploading": "Uploading photograph...",
+    "saving": "Saving...",
+    "loading": "Loading catalogue...",
+    "empty": "Your catalogue is empty. Add your first product to get started.",
+    "refresh": "Reload catalogue",
+    "saved": "Product saved.",
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "l": "litre",
+      "ml": "ml",
+      "unit": "unit",
+      "basket": "basket"
+    },
+    "errors": {
+      "request_failed": "Could not complete the request. Check the fields and connection, then try again.",
+      "invalid_image": "Choose a valid product photograph before saving.",
+      "image_too_large": "The photograph must be no larger than 5 MB.",
+      "invalid_component": "A component is unavailable or has an incompatible unit. Reload the catalogue.",
+      "component_in_use": "This product is used in a composite. Its type and delivery unit cannot be changed.",
+      "stale_product": "This product has changed. Cancel and reload the catalogue before editing again."
+    }
   }
 }

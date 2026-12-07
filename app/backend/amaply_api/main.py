@@ -35,3 +35,4 @@ for module in (health, auth, notifications, catalogue, periods, offers,
                subscriptions, billing, deliveries, kpis):
     api.include_router(module.router)
 app.include_router(api)
+app.include_router(catalogue.image_router, prefix="/api")

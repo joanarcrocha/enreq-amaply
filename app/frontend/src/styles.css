@@ -141,6 +141,28 @@ h1, h2, h3 { letter-spacing: -0.03em; margin: 0; }
 .demo { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* Notifications */
+.catalogue-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.catalogue-editor { padding: 24px; margin-bottom: 24px; }
+.catalogue-fields { border: 0; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.catalogue-wide { grid-column: 1 / -1; }
+.catalogue-fields .field { min-width: 0; }
+.catalogue-fields input, .catalogue-fields select, .catalogue-fields textarea { width: 100%; min-width: 0; }
+.catalogue-fields select, .catalogue-fields textarea { font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: white; color: var(--ink); }
+.catalogue-fields textarea { resize: vertical; }
+.catalogue-preview { width: 140px; height: 100px; object-fit: cover; border-radius: 12px; }
+.catalogue-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.catalogue-component { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.catalogue-component > label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.catalogue-component input[type=checkbox] { width: auto; }
+.catalogue-card { overflow: hidden; min-width: 0; }
+.catalogue-card > img { width: 100%; height: 180px; object-fit: cover; }
+.catalogue-card > div { padding: 20px; overflow-wrap: anywhere; }
+.catalogue-card h2 { font-size: 1.25rem; margin-top: 12px; }
+.catalogue-card p { color: var(--ink-soft); white-space: pre-wrap; }
+.catalogue-card button { margin-top: 16px; display: block; }
+.catalogue-alert { padding: 16px; margin-bottom: 16px; background: #fff0ec; border-radius: 12px; }
+:focus-visible { outline: 3px solid var(--g-700); outline-offset: 3px; }
+@media (max-width: 520px) { .catalogue-fields { grid-template-columns: minmax(0, 1fr); } .catalogue-editor { padding: 16px; } .catalogue-component { flex-direction: column; align-items: stretch; } }
 .bell { position: relative; }
 .bell .dot {
   position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; padding: 0 5px;

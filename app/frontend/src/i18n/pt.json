@@ -1,6 +1,14 @@
 {
-  "common": { "logout": "Terminar sessão", "open": "Abrir", "language": "Idioma" },
-  "roles": { "producer": "Produtor", "coproducer": "Co-produtor", "coordinator": "Gestor da AMAP" },
+  "common": {
+    "logout": "Terminar sessão",
+    "open": "Abrir",
+    "language": "Idioma"
+  },
+  "roles": {
+    "producer": "Produtor",
+    "coproducer": "Co-produtor",
+    "coordinator": "Gestor da AMAP"
+  },
   "login": {
     "title": "Alimentos frescos, partilhados com justiça.",
     "subtitle": "Inicie sessão para gerir a sua AMAP.",
@@ -26,12 +34,76 @@
     "period_opened": "Foi aberto um novo período de subscrição: {{name}}."
   },
   "modules": {
-    "catalogue": { "title": "Catálogo de produtos", "text": "Defina produtos simples e compostos." },
-    "periods": { "title": "Períodos de subscrição", "text": "Defina início, fim e datas de entrega." },
-    "offers": { "title": "Ofertas", "text": "Publique o que oferece num período." },
-    "subscriptions": { "title": "Subscrições", "text": "Escolha produtos, quantidades e pagamento." },
-    "billing": { "title": "Valores", "text": "O que há a pagar e a receber." },
-    "deliveries": { "title": "Entregas", "text": "Registe o que foi entregue." },
-    "kpis": { "title": "Indicadores", "text": "Valor entregue e subscrito." }
+    "catalogue": {
+      "title": "Catálogo de produtos",
+      "text": "Defina produtos simples e compostos."
+    },
+    "periods": {
+      "title": "Períodos de subscrição",
+      "text": "Defina início, fim e datas de entrega."
+    },
+    "offers": {
+      "title": "Ofertas",
+      "text": "Publique o que oferece num período."
+    },
+    "subscriptions": {
+      "title": "Subscrições",
+      "text": "Escolha produtos, quantidades e pagamento."
+    },
+    "billing": {
+      "title": "Valores",
+      "text": "O que há a pagar e a receber."
+    },
+    "deliveries": {
+      "title": "Entregas",
+      "text": "Registe o que foi entregue."
+    },
+    "kpis": {
+      "title": "Indicadores",
+      "text": "Valor entregue e subscrito."
+    }
+  },
+  "catalogue": {
+    "subtitle": "Gira os produtos que cultiva e produz.",
+    "add": "Adicionar produto",
+    "edit": "Editar produto",
+    "name": "Nome",
+    "kind": "Tipo de produto",
+    "simple": "Simples",
+    "composite": "Composto",
+    "description": "Descrição breve",
+    "price": "Preço de referência (EUR por unidade de entrega)",
+    "unit": "Unidade de entrega",
+    "photo": "Fotografia do produto",
+    "photoHint": "JPEG, PNG ou WebP, até 5 MB e 20 megapíxeis.",
+    "components": "Composição de referência",
+    "compositionHint": "Selecione produtos simples. Quantidades opcionais para cabazes sazonais. O preço de referência é introduzido separadamente.",
+    "noComponents": "Crie produtos simples para adicionar componentes. Um cabaz sazonal pode ter conteúdo variável.",
+    "quantity": "Quantidade de referência (opcional)",
+    "variable": "Variável",
+    "save": "Guardar produto",
+    "cancel": "Cancelar",
+    "uploading": "A carregar fotografia...",
+    "saving": "A guardar...",
+    "loading": "A carregar catálogo...",
+    "empty": "O seu catálogo está vazio. Adicione o primeiro produto.",
+    "refresh": "Recarregar catálogo",
+    "saved": "Produto guardado.",
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "l": "litro",
+      "ml": "ml",
+      "unit": "unidade",
+      "basket": "cabaz"
+    },
+    "errors": {
+      "request_failed": "Não foi possível concluir o pedido. Verifique os campos e a ligação e tente novamente.",
+      "invalid_image": "Escolha uma fotografia válida antes de guardar.",
+      "image_too_large": "A fotografia não pode exceder 5 MB.",
+      "invalid_component": "Um componente não está disponível ou tem unidade incompatível. Recarregue o catálogo.",
+      "component_in_use": "Este produto é usado num composto. Não pode alterar o tipo nem a unidade.",
+      "stale_product": "Este produto foi alterado. Cancele e recarregue o catálogo antes de editar novamente."
+    }
   }
 }
