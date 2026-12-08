@@ -141,6 +141,19 @@ h1, h2, h3 { letter-spacing: -0.03em; margin: 0; }
 .demo { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* Notifications */
+.delivery-card, .delivery-totals, .delivery-filters { padding: 20px; margin-bottom: 20px; min-width: 0; overflow-wrap: anywhere; }
+.delivery-card h2 { font-size: 1.3rem; margin-top: 12px; }
+.delivery-card p { color: var(--ink-soft); white-space: pre-wrap; }
+.delivery-values { display: flex; gap: 20px; flex-wrap: wrap; }
+.delivery-values dt { color: var(--ink-soft); font-size: .85rem; }
+.delivery-values dd { margin: 4px 0; font-weight: 600; }
+.delivery-fields { padding: 0; border: 0; min-width: 0; display: grid; gap: 14px; }
+.delivery-fields input, .delivery-fields select, .delivery-fields textarea { width: 100%; min-width: 0; }
+.delivery-fields select, .delivery-fields textarea { font: inherit; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: white; }
+.delivery-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+.delivery-filters .field { flex: 1 1 160px; min-width: 0; }
+.delivery-filters input { width: 100%; min-width: 0; }
+.delivery-totals li { margin-bottom: 12px; }
 .catalogue-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .catalogue-editor { padding: 24px; margin-bottom: 24px; }
 .catalogue-fields { border: 0; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }

@@ -31,7 +31,11 @@
   "notifications": {
     "title": "Notifications",
     "none": "You are all caught up.",
-    "period_opened": "A new subscription period was opened: {{name}}."
+    "period_opened": "A new subscription period was opened: {{name}}.",
+    "deliveryRecorded": "Delivery of {{product}} on {{date}} has been recorded.",
+    "deliveryCredit": "A shortage of {{product}} on {{date}} was recorded. Platform credit was chosen and is pending.",
+    "deliveryRefund": "A shortage of {{product}} on {{date}} was recorded. A refund was chosen and is pending.",
+    "deliveryReplacement": "A shortage of {{product}} on {{date}} was recorded. A replacement was chosen and is pending."
   },
   "modules": {
     "catalogue": {
@@ -104,6 +108,44 @@
       "invalid_component": "A component is unavailable or has an incompatible unit. Reload the catalogue.",
       "component_in_use": "This product is used in a composite. Its type and delivery unit cannot be changed.",
       "stale_product": "This product has changed. Cancel and reload the catalogue before editing again."
+    }
+  },
+  "delivery": {
+    "subtitle": "Record actual quantities without changing the original subscription.",
+    "expected": "Expected",
+    "actual": "Recorded actual",
+    "unrecorded": "Not recorded",
+    "difference": "Difference",
+    "recorded": "Delivery recorded",
+    "pending": "Chosen resolution pending — no financial settlement or replacement completion recorded",
+    "notificationPending": "Delivery saved. The notification is pending; retry safely below.",
+    "retry": "Retry notification",
+    "actualInput": "Quantity delivered",
+    "shortageHint": "There is a shortage. Choose how it should be resolved; this does not execute a refund or credit.",
+    "resolution": "Resolution",
+    "credit": "Platform credit",
+    "refund": "Refund",
+    "replacement": "Replacement product",
+    "replacementProduct": "Replacement product to arrange",
+    "choose": "Choose a product",
+    "note": "Note (optional)",
+    "finalHint": "Recording is final in this sprint. Review the quantity before confirming. A surplus does not automatically create an extra charge.",
+    "record": "Confirm delivery",
+    "saving": "Saving...",
+    "date": "Delivery date (optional)",
+    "period": "Period ID (optional)",
+    "reload": "Reload deliveries",
+    "loading": "Loading deliveries...",
+    "empty": "No active subscribed deliveries match these filters. Subscription allocations must be supplied by US4.",
+    "totals": "Preparation totals",
+    "totalsHint": "Separate totals per period, offer, date, collection point, product and unit. Recorded actual totals exclude unrecorded quantities.",
+    "remaining": "Unrecorded allocations",
+    "errors": {
+      "request_failed": "Could not complete the request. Check the fields and connection, then retry.",
+      "delivery_already_recorded": "This delivery has already been recorded with different values. Reload to see the saved record.",
+      "allocation_not_found": "This allocation is unavailable or no longer active. Reload deliveries.",
+      "invalid_replacement": "Choose a product from your own catalogue in this AMAP.",
+      "resolution_required_for_shortage_only": "Choose a resolution for a shortage only."
     }
   }
 }

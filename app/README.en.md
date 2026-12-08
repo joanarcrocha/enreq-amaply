@@ -81,4 +81,6 @@ Rules for a shared database: everyone sees everyone's data, so agree on collecti
 
 ## Product catalogue (US1)
 
+US6 delivery recording is also implemented. See the [delivery contract](../docs/sprint1/us6-delivery-contract.en.md) for US4's required allocation documents, API, browser demo and verification. An empty delivery list is expected until allocations exist; no shared database is seeded automatically.
+
 Producers can now create, edit and list simple/composite products and upload photographs. See the [US1/US3 contract](../docs/sprint1/us1-us3-contract.en.md) for the API, decisions, image persistence and validation commands. Backend development/test dependencies: `pip install -r requirements-dev.txt`. US3 and the revised account model remain separate work.

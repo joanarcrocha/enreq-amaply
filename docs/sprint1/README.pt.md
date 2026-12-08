@@ -14,6 +14,7 @@ Construir o primeiro incremento da plataforma AMAP/CSA (FAIR Software Solutions;
 |---|---|---|
 | [backlog](backlog.pt.md) | Product backlog, responsáveis, estimativas, dependências, rastreabilidade para o SRS | Processo; relatório 5(a) |
 | [Contrato US1-US3](us1-us3-contract.pt.md) | Critérios de aceitação do catálogo e proposta de contrato de produto/API para US3 | US1, US3; relatório 5 |
+| [Contrato de entregas US6](us6-delivery-contract.pt.md) | Critérios de aceitação, entrada US4, saída US5/US7 e verificação | US6; relatório 5 |
 | [story-mapping](story-mapping.pt.md) | MVP / MVI1 / MVI2 / Backlog e justificação escrita por história | Relatório 5(b), 5(c) |
 | [planning-meeting-agenda](scrum/03_12/planning-meeting-agenda.pt.md) | Decisões a tomar na reunião da equipa, com propostas e perguntas ao cliente | Processo (Scrum) |
 | [sprint-planning](scrum/03_12/sprint-planning.pt.md) | Proposta de compromisso, distribuição do trabalho e ordem (3 elementos) | Processo (Scrum) |

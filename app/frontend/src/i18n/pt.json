@@ -31,7 +31,11 @@
   "notifications": {
     "title": "Notificações",
     "none": "Está tudo em dia.",
-    "period_opened": "Foi aberto um novo período de subscrição: {{name}}."
+    "period_opened": "Foi aberto um novo período de subscrição: {{name}}.",
+    "deliveryRecorded": "Foi registada a entrega de {{product}} em {{date}}.",
+    "deliveryCredit": "Foi registada uma falta de {{product}} em {{date}}. Foi escolhido crédito na plataforma, ainda pendente.",
+    "deliveryRefund": "Foi registada uma falta de {{product}} em {{date}}. Foi escolhido reembolso, ainda pendente.",
+    "deliveryReplacement": "Foi registada uma falta de {{product}} em {{date}}. Foi escolhida substituição, ainda pendente."
   },
   "modules": {
     "catalogue": {
@@ -104,6 +108,44 @@
       "invalid_component": "Um componente não está disponível ou tem unidade incompatível. Recarregue o catálogo.",
       "component_in_use": "Este produto é usado num composto. Não pode alterar o tipo nem a unidade.",
       "stale_product": "Este produto foi alterado. Cancele e recarregue o catálogo antes de editar novamente."
+    }
+  },
+  "delivery": {
+    "subtitle": "Registe quantidades reais sem alterar a subscrição original.",
+    "expected": "Previsto",
+    "actual": "Real registado",
+    "unrecorded": "Não registado",
+    "difference": "Diferença",
+    "recorded": "Entrega registada",
+    "pending": "Resolução escolhida pendente — sem liquidação financeira nem substituição concluída",
+    "notificationPending": "Entrega guardada. Notificação pendente; pode repetir em segurança abaixo.",
+    "retry": "Repetir notificação",
+    "actualInput": "Quantidade entregue",
+    "shortageHint": "Existe uma falta. Escolha a resolução; isto não executa reembolso nem crédito.",
+    "resolution": "Resolução",
+    "credit": "Crédito na plataforma",
+    "refund": "Reembolso",
+    "replacement": "Produto de substituição",
+    "replacementProduct": "Produto de substituição a combinar",
+    "choose": "Escolha um produto",
+    "note": "Nota (opcional)",
+    "finalHint": "O registo é definitivo neste sprint. Reveja a quantidade antes de confirmar. Um excedente não cria cobrança automática.",
+    "record": "Confirmar entrega",
+    "saving": "A guardar...",
+    "date": "Data de entrega (opcional)",
+    "period": "ID do período (opcional)",
+    "reload": "Recarregar entregas",
+    "loading": "A carregar entregas...",
+    "empty": "Não existem entregas subscritas ativas para estes filtros. US4 tem de fornecer as alocações de subscrição.",
+    "totals": "Totais para preparação",
+    "totalsHint": "Totais separados por período, oferta, data, ponto de recolha, produto e unidade. Totais reais excluem quantidades ainda não registadas.",
+    "remaining": "Alocações não registadas",
+    "errors": {
+      "request_failed": "Não foi possível concluir o pedido. Verifique os campos e a ligação e tente novamente.",
+      "delivery_already_recorded": "Esta entrega já foi registada com outros valores. Recarregue para consultar o registo.",
+      "allocation_not_found": "Esta alocação não está disponível ou já não está ativa. Recarregue as entregas.",
+      "invalid_replacement": "Escolha um produto do seu catálogo nesta AMAP.",
+      "resolution_required_for_shortage_only": "Escolha uma resolução apenas quando existir uma falta."
     }
   }
 }

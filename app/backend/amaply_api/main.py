@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import asyncio
 
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,8 +17,13 @@ async def lifespan(app: FastAPI):
         await db.ensure_indexes()
     except Exception as exc:  # MongoDB down: the API still starts, /api/health reports it
         print(f"[amaply] MongoDB not reachable yet: {exc}")
-    yield
-    await db.disconnect()
+    outbox = asyncio.create_task(deliveries.retry_notifications())
+    try:
+        yield
+    finally:
+        outbox.cancel()
+        await asyncio.gather(outbox, return_exceptions=True)
+        await db.disconnect()
 
 
 app = FastAPI(

@@ -81,4 +81,6 @@ Regras para uma base partilhada: todos veem os dados de todos, por isso combinar
 
 ## Catálogo de produtos (US1)
 
+O registo de entregas US6 está implementado. Ver [contrato de entregas](../docs/sprint1/us6-delivery-contract.pt.md) para alocações exigidas a US4, API, demonstração e verificação. A lista fica vazia até existirem alocações; não se inserem dados automaticamente na base partilhada.
+
 Produtores podem criar, editar e listar produtos simples/compostos e carregar fotografias. Ver [contrato US1/US3](../docs/sprint1/us1-us3-contract.pt.md) para API, decisões, persistência de imagens e verificação. Dependências de desenvolvimento/teste: `pip install -r requirements-dev.txt`. US3 e revisão de contas continuam separados.
