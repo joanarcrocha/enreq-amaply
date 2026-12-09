@@ -33,5 +33,29 @@
     "billing": { "title": "Amounts", "text": "What is payable and receivable." },
     "deliveries": { "title": "Deliveries", "text": "Record what was delivered." },
     "kpis": { "title": "Indicators", "text": "Value delivered and subscribed." }
+  },
+  "periods": {
+    "new": "New subscription period",
+    "name": "Name",
+    "start": "Start date",
+    "end": "End date",
+    "delivery_dates": "Delivery dates",
+    "add_date": "Add",
+    "remove_date": "Remove date",
+    "create": "Create period",
+    "saved": "Period created. The producers were notified.",
+    "list": "Periods",
+    "loading": "Loading…",
+    "empty": "No periods yet.",
+    "deliveries": "Deliveries ({{count}})",
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "name_required": "Enter a name.",
+      "dates_required": "Enter the start and end dates.",
+      "end_before_start": "The end date must be after the start date.",
+      "no_delivery": "Add at least one delivery date.",
+      "delivery_outside": "Delivery dates must fall inside the period.",
+      "duplicate_delivery": "That delivery date is already added."
+    }
   }
 }

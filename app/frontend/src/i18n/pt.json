@@ -33,5 +33,29 @@
     "billing": { "title": "Valores", "text": "O que há a pagar e a receber." },
     "deliveries": { "title": "Entregas", "text": "Registe o que foi entregue." },
     "kpis": { "title": "Indicadores", "text": "Valor entregue e subscrito." }
+  },
+  "periods": {
+    "new": "Novo período de subscrição",
+    "name": "Nome",
+    "start": "Data de início",
+    "end": "Data de fim",
+    "delivery_dates": "Datas de entrega",
+    "add_date": "Adicionar",
+    "remove_date": "Remover data",
+    "create": "Criar período",
+    "saved": "Período criado. Os produtores foram notificados.",
+    "list": "Períodos",
+    "loading": "A carregar…",
+    "empty": "Ainda não há períodos.",
+    "deliveries": "Entregas ({{count}})",
+    "errors": {
+      "generic": "Algo correu mal. Tente novamente.",
+      "name_required": "Indique um nome.",
+      "dates_required": "Indique as datas de início e de fim.",
+      "end_before_start": "A data de fim tem de ser depois da data de início.",
+      "no_delivery": "Adicione pelo menos uma data de entrega.",
+      "delivery_outside": "As datas de entrega têm de estar dentro do período.",
+      "duplicate_delivery": "Essa data de entrega já foi adicionada."
+    }
   }
 }

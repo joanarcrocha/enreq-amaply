@@ -1,0 +1,11 @@
+flowchart TD
+  A[Open subscription periods] --> B{Authenticated coordinator of the AMAP?}
+  B -->|No| C[Reject 401 or 403]
+  B -->|Yes| D[Enter name, start, end and delivery dates]
+  D --> E{End after start, at least one delivery date, unique and inside the period?}
+  E -->|No| F[Reject 422 and show the error]
+  E -->|Yes| G[Save period with the AMAP of the signed-in user]
+  G --> H[Find the producers of the same AMAP]
+  H --> I[Create one in-app notification per producer: period_opened]
+  I --> J[Record how many producers were notified]
+  J --> K[Producers see the notification in the bell within 15 seconds]
