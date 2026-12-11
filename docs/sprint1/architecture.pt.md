@@ -15,7 +15,7 @@ Exigido pelo enunciado: relatório ponto 2 (diagrama de componentes e modelo de 
 | Atividade: criar oferta (S1-US3) | `artefacts/sprint1/activity-offer.*` | Por fazer | |
 | Atividade: subscrever (S1-US4) | `artefacts/sprint1/activity-subscription.*` | Por fazer | Escolha de pagamento e fracionamento |
 | Atividade: calcular valores (S1-US5) | `artefacts/sprint1/activity-settlement.*` | Por fazer | Saldos transitados |
-| Atividade: registar entrega (S1-US6) | `artefacts/sprint1/activity-delivery.*` | Por fazer | Ajustes de quantidades |
+| Atividade: registar entrega (S1-US6) | `artefacts/sprint1/activity-delivery.pt.mmd` | Rascunho implementado | Ajustes, permissões e repetição de notificações; [contrato](us6-delivery-contract.pt.md) |
 | Atividade: KPIs (S1-US7) | `artefacts/sprint1/activity-kpis.*` | Por fazer | |
 | Esboço da API REST (recursos, verbos) | `artefacts/sprint1/api.*` | Por fazer | O enunciado exige design REST |
 

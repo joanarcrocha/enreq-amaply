@@ -1,6 +1,14 @@
 {
-  "common": { "logout": "Terminar sessão", "open": "Abrir", "language": "Idioma" },
-  "roles": { "producer": "Produtor", "coproducer": "Co-produtor", "coordinator": "Gestor da AMAP" },
+  "common": {
+    "logout": "Terminar sessão",
+    "open": "Abrir",
+    "language": "Idioma"
+  },
+  "roles": {
+    "producer": "Produtor",
+    "coproducer": "Co-produtor",
+    "coordinator": "Gestor da AMAP"
+  },
   "login": {
     "title": "Alimentos frescos, partilhados com justiça.",
     "subtitle": "Inicie sessão para gerir a sua AMAP.",
@@ -23,16 +31,122 @@
   "notifications": {
     "title": "Notificações",
     "none": "Está tudo em dia.",
-    "period_opened": "Foi aberto um novo período de subscrição: {{name}}."
+    "period_opened": "Foi aberto um novo período de subscrição: {{name}}.",
+    "deliveryRecorded": "Foi registada a entrega de {{product}} em {{date}}.",
+    "deliveryCredit": "Foi registada uma falta de {{product}} em {{date}}. Foi escolhido crédito na plataforma, ainda pendente.",
+    "deliveryRefund": "Foi registada uma falta de {{product}} em {{date}}. Foi escolhido reembolso, ainda pendente.",
+    "deliveryReplacement": "Foi registada uma falta de {{product}} em {{date}}. Foi escolhida substituição, ainda pendente."
   },
   "modules": {
-    "catalogue": { "title": "Catálogo de produtos", "text": "Defina produtos simples e compostos." },
-    "periods": { "title": "Períodos de subscrição", "text": "Defina início, fim e datas de entrega." },
-    "offers": { "title": "Ofertas", "text": "Publique o que oferece num período." },
-    "subscriptions": { "title": "Subscrições", "text": "Escolha produtos, quantidades e pagamento." },
-    "billing": { "title": "Valores", "text": "O que há a pagar e a receber." },
-    "deliveries": { "title": "Entregas", "text": "Registe o que foi entregue." },
-    "kpis": { "title": "Indicadores", "text": "Valor entregue e subscrito." }
+    "catalogue": {
+      "title": "Catálogo de produtos",
+      "text": "Defina produtos simples e compostos."
+    },
+    "periods": {
+      "title": "Períodos de subscrição",
+      "text": "Defina início, fim e datas de entrega."
+    },
+    "offers": {
+      "title": "Ofertas",
+      "text": "Publique o que oferece num período."
+    },
+    "subscriptions": {
+      "title": "Subscrições",
+      "text": "Escolha produtos, quantidades e pagamento."
+    },
+    "billing": {
+      "title": "Valores",
+      "text": "O que há a pagar e a receber."
+    },
+    "deliveries": {
+      "title": "Entregas",
+      "text": "Registe o que foi entregue."
+    },
+    "kpis": {
+      "title": "Indicadores",
+      "text": "Valor entregue e subscrito."
+    }
+  },
+  "catalogue": {
+    "subtitle": "Gira os produtos que cultiva e produz.",
+    "add": "Adicionar produto",
+    "edit": "Editar produto",
+    "name": "Nome",
+    "kind": "Tipo de produto",
+    "simple": "Simples",
+    "composite": "Composto",
+    "description": "Descrição breve",
+    "price": "Preço de referência (EUR por unidade de entrega)",
+    "unit": "Unidade de entrega",
+    "photo": "Fotografia do produto",
+    "photoHint": "JPEG, PNG ou WebP, até 5 MB e 20 megapíxeis.",
+    "components": "Composição de referência",
+    "compositionHint": "Selecione produtos simples. Quantidades opcionais para cabazes sazonais. O preço de referência é introduzido separadamente.",
+    "noComponents": "Crie produtos simples para adicionar componentes. Um cabaz sazonal pode ter conteúdo variável.",
+    "quantity": "Quantidade de referência (opcional)",
+    "variable": "Variável",
+    "save": "Guardar produto",
+    "cancel": "Cancelar",
+    "uploading": "A carregar fotografia...",
+    "saving": "A guardar...",
+    "loading": "A carregar catálogo...",
+    "empty": "O seu catálogo está vazio. Adicione o primeiro produto.",
+    "refresh": "Recarregar catálogo",
+    "saved": "Produto guardado.",
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "l": "litro",
+      "ml": "ml",
+      "unit": "unidade",
+      "basket": "cabaz"
+    },
+    "errors": {
+      "request_failed": "Não foi possível concluir o pedido. Verifique os campos e a ligação e tente novamente.",
+      "invalid_image": "Escolha uma fotografia válida antes de guardar.",
+      "image_too_large": "A fotografia não pode exceder 5 MB.",
+      "invalid_component": "Um componente não está disponível ou tem unidade incompatível. Recarregue o catálogo.",
+      "component_in_use": "Este produto é usado num composto. Não pode alterar o tipo nem a unidade.",
+      "stale_product": "Este produto foi alterado. Cancele e recarregue o catálogo antes de editar novamente."
+    }
+  },
+  "delivery": {
+    "subtitle": "Registe quantidades reais sem alterar a subscrição original.",
+    "expected": "Previsto",
+    "actual": "Real registado",
+    "unrecorded": "Não registado",
+    "difference": "Diferença",
+    "recorded": "Entrega registada",
+    "pending": "Resolução escolhida pendente — sem liquidação financeira nem substituição concluída",
+    "notificationPending": "Entrega guardada. Notificação pendente; pode repetir em segurança abaixo.",
+    "retry": "Repetir notificação",
+    "actualInput": "Quantidade entregue",
+    "shortageHint": "Existe uma falta. Escolha a resolução; isto não executa reembolso nem crédito.",
+    "resolution": "Resolução",
+    "credit": "Crédito na plataforma",
+    "refund": "Reembolso",
+    "replacement": "Produto de substituição",
+    "replacementProduct": "Produto de substituição a combinar",
+    "choose": "Escolha um produto",
+    "note": "Nota (opcional)",
+    "finalHint": "O registo é definitivo neste sprint. Reveja a quantidade antes de confirmar. Um excedente não cria cobrança automática.",
+    "record": "Confirmar entrega",
+    "saving": "A guardar...",
+    "date": "Data de entrega (opcional)",
+    "period": "ID do período (opcional)",
+    "reload": "Recarregar entregas",
+    "loading": "A carregar entregas...",
+    "empty": "Não existem entregas subscritas ativas para estes filtros. US4 tem de fornecer as alocações de subscrição.",
+    "totals": "Totais para preparação",
+    "totalsHint": "Totais separados por período, oferta, data, ponto de recolha, produto e unidade. Totais reais excluem quantidades ainda não registadas.",
+    "remaining": "Alocações não registadas",
+    "errors": {
+      "request_failed": "Não foi possível concluir o pedido. Verifique os campos e a ligação e tente novamente.",
+      "delivery_already_recorded": "Esta entrega já foi registada com outros valores. Recarregue para consultar o registo.",
+      "allocation_not_found": "Esta alocação não está disponível ou já não está ativa. Recarregue as entregas.",
+      "invalid_replacement": "Escolha um produto do seu catálogo nesta AMAP.",
+      "resolution_required_for_shortage_only": "Escolha uma resolução apenas quando existir uma falta."
+    }
   },
   "periods": {
     "new": "Novo período de subscrição",
@@ -56,6 +170,48 @@
       "no_delivery": "Adicione pelo menos uma data de entrega.",
       "delivery_outside": "As datas de entrega têm de estar dentro do período.",
       "duplicate_delivery": "Essa data de entrega já foi adicionada."
+    }
+  },
+  "subscriptions": {
+    "subtitle": "Escolha o que quer de cada oferta, em que datas e como vai pagar.",
+    "saved": "Subscrição guardada.",
+    "loading": "A carregar…",
+    "new": "Subscrever uma oferta",
+    "noOffers": "Neste momento não há ofertas abertas para subscrever.",
+    "offer": "Oferta",
+    "choose": "Escolha uma oferta",
+    "collection": "Ponto de recolha",
+    "period": "Período",
+    "method": "Forma de pagamento",
+    "installments": "Fracionamento do pagamento",
+    "installmentsOption_one": "Pagamento único",
+    "installmentsOption_other": "{{count}} prestações",
+    "totalPreview": "Total estimado",
+    "saving": "A guardar…",
+    "submit": "Subscrever",
+    "mine": "As minhas subscrições",
+    "none": "Ainda não tem subscrições.",
+    "methods": {
+      "cash": "Numerário",
+      "transfer": "Transferência bancária",
+      "mbway": "MB WAY",
+      "platform": "Através da plataforma"
+    },
+    "errors": {
+      "request_failed": "Algo correu mal. Verifique a ligação e tente novamente.",
+      "no_quantity": "Indique uma quantidade para pelo menos um produto e uma data.",
+      "offer_not_found": "Esta oferta já não está disponível.",
+      "period_not_found": "O período de subscrição não foi encontrado.",
+      "period_not_open": "Este período de subscrição ainda não começou.",
+      "period_closed": "Este período de subscrição está encerrado.",
+      "already_subscribed": "Já subscreveu esta oferta.",
+      "product_not_in_offer": "Um produto não faz parte desta oferta.",
+      "date_not_offered": "Uma data de entrega não é oferecida para esse produto.",
+      "payment_method_not_offered": "Essa forma de pagamento não é oferecida.",
+      "installments_not_offered": "Esse fracionamento de pagamento não é oferecido.",
+      "duplicate_product": "Um produto aparece duas vezes.",
+      "duplicate_date": "Uma data de entrega aparece duas vezes para um produto.",
+      "offer_data_invalid": "Esta oferta tem dados incompletos. Contacte o produtor."
     }
   }
 }

@@ -78,3 +78,9 @@ Rules for a shared database: everyone sees everyone's data, so agree on collecti
 - The Enabler is minimal: login, `/me`, roles and AMAP on the user. Registration, password reset and AMAP management are still to be built by Joana.
 - Product images go in the GitHub repository (meeting clarification); the folder and serving are to be defined with S1-US1.
 - No CI. The frontend build (`npm run build`) and the backend tests are run by hand.
+
+## Product catalogue (US1)
+
+US6 delivery recording is also implemented. See the [delivery contract](../docs/sprint1/us6-delivery-contract.en.md) for US4's required allocation documents, API, browser demo and verification. An empty delivery list is expected until allocations exist; no shared database is seeded automatically.
+
+Producers can now create, edit and list simple/composite products and upload photographs. See the [US1/US3 contract](../docs/sprint1/us1-us3-contract.en.md) for the API, decisions, image persistence and validation commands. Backend development/test dependencies: `pip install -r requirements-dev.txt`. US3 and the revised account model remain separate work.

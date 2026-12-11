@@ -1,0 +1,19 @@
+flowchart TD
+  A[Open delivery preparation] --> B{Authenticated producer?}
+  B -->|No| C[Reject]
+  B -->|Yes| D[List active allocations in own producer and AMAP scope]
+  D --> E[Review expected quantity and enter actual quantity]
+  E --> F{Shortage?}
+  F -->|Yes| G[Choose replacement, refund or credit; pending execution]
+  F -->|No| H[No financial adjustment inferred]
+  G --> I[Validate units, references and ownership]
+  H --> I
+  I --> J{Already recorded?}
+  J -->|Identical request| K[Return saved record; retry notification]
+  J -->|Different request| L[Conflict: reload]
+  J -->|No| M[Insert immutable commitment and actual snapshot with outbox intent]
+  M --> N[Notify affected co-producer with resolution choice]
+  N --> O{Notification succeeded?}
+  O -->|No| P[Persist pending; retry every 30 seconds]
+  O -->|Yes| Q[Mark notification sent]
+  P --> N

@@ -1,6 +1,14 @@
 {
-  "common": { "logout": "Sign out", "open": "Open", "language": "Language" },
-  "roles": { "producer": "Producer", "coproducer": "Co-producer", "coordinator": "AMAP manager" },
+  "common": {
+    "logout": "Sign out",
+    "open": "Open",
+    "language": "Language"
+  },
+  "roles": {
+    "producer": "Producer",
+    "coproducer": "Co-producer",
+    "coordinator": "AMAP manager"
+  },
   "login": {
     "title": "Fresh food, fairly shared.",
     "subtitle": "Sign in to manage your AMAP.",
@@ -23,16 +31,122 @@
   "notifications": {
     "title": "Notifications",
     "none": "You are all caught up.",
-    "period_opened": "A new subscription period was opened: {{name}}."
+    "period_opened": "A new subscription period was opened: {{name}}.",
+    "deliveryRecorded": "Delivery of {{product}} on {{date}} has been recorded.",
+    "deliveryCredit": "A shortage of {{product}} on {{date}} was recorded. Platform credit was chosen and is pending.",
+    "deliveryRefund": "A shortage of {{product}} on {{date}} was recorded. A refund was chosen and is pending.",
+    "deliveryReplacement": "A shortage of {{product}} on {{date}} was recorded. A replacement was chosen and is pending."
   },
   "modules": {
-    "catalogue": { "title": "Product catalogue", "text": "Define simple and composite products." },
-    "periods": { "title": "Subscription periods", "text": "Set start, end and delivery dates." },
-    "offers": { "title": "Offers", "text": "Publish what you offer in a period." },
-    "subscriptions": { "title": "Subscriptions", "text": "Choose products, quantities and payment." },
-    "billing": { "title": "Amounts", "text": "What is payable and receivable." },
-    "deliveries": { "title": "Deliveries", "text": "Record what was delivered." },
-    "kpis": { "title": "Indicators", "text": "Value delivered and subscribed." }
+    "catalogue": {
+      "title": "Product catalogue",
+      "text": "Define simple and composite products."
+    },
+    "periods": {
+      "title": "Subscription periods",
+      "text": "Set start, end and delivery dates."
+    },
+    "offers": {
+      "title": "Offers",
+      "text": "Publish what you offer in a period."
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "text": "Choose products, quantities and payment."
+    },
+    "billing": {
+      "title": "Amounts",
+      "text": "What is payable and receivable."
+    },
+    "deliveries": {
+      "title": "Deliveries",
+      "text": "Record what was delivered."
+    },
+    "kpis": {
+      "title": "Indicators",
+      "text": "Value delivered and subscribed."
+    }
+  },
+  "catalogue": {
+    "subtitle": "Manage the products you grow and make.",
+    "add": "Add product",
+    "edit": "Edit product",
+    "name": "Name",
+    "kind": "Product type",
+    "simple": "Simple",
+    "composite": "Composite",
+    "description": "Brief description",
+    "price": "Reference price (EUR per delivery unit)",
+    "unit": "Delivery unit",
+    "photo": "Product photograph",
+    "photoHint": "JPEG, PNG or WebP, up to 5 MB and 20 megapixels.",
+    "components": "Reference composition",
+    "compositionHint": "Select simple products. Quantities are optional for seasonal baskets. The reference price is entered separately.",
+    "noComponents": "Create simple products first to add components. A seasonal basket can have variable contents.",
+    "quantity": "Reference quantity (optional)",
+    "variable": "Variable",
+    "save": "Save product",
+    "cancel": "Cancel",
+    "uploading": "Uploading photograph...",
+    "saving": "Saving...",
+    "loading": "Loading catalogue...",
+    "empty": "Your catalogue is empty. Add your first product to get started.",
+    "refresh": "Reload catalogue",
+    "saved": "Product saved.",
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "l": "litre",
+      "ml": "ml",
+      "unit": "unit",
+      "basket": "basket"
+    },
+    "errors": {
+      "request_failed": "Could not complete the request. Check the fields and connection, then try again.",
+      "invalid_image": "Choose a valid product photograph before saving.",
+      "image_too_large": "The photograph must be no larger than 5 MB.",
+      "invalid_component": "A component is unavailable or has an incompatible unit. Reload the catalogue.",
+      "component_in_use": "This product is used in a composite. Its type and delivery unit cannot be changed.",
+      "stale_product": "This product has changed. Cancel and reload the catalogue before editing again."
+    }
+  },
+  "delivery": {
+    "subtitle": "Record actual quantities without changing the original subscription.",
+    "expected": "Expected",
+    "actual": "Recorded actual",
+    "unrecorded": "Not recorded",
+    "difference": "Difference",
+    "recorded": "Delivery recorded",
+    "pending": "Chosen resolution pending — no financial settlement or replacement completion recorded",
+    "notificationPending": "Delivery saved. The notification is pending; retry safely below.",
+    "retry": "Retry notification",
+    "actualInput": "Quantity delivered",
+    "shortageHint": "There is a shortage. Choose how it should be resolved; this does not execute a refund or credit.",
+    "resolution": "Resolution",
+    "credit": "Platform credit",
+    "refund": "Refund",
+    "replacement": "Replacement product",
+    "replacementProduct": "Replacement product to arrange",
+    "choose": "Choose a product",
+    "note": "Note (optional)",
+    "finalHint": "Recording is final in this sprint. Review the quantity before confirming. A surplus does not automatically create an extra charge.",
+    "record": "Confirm delivery",
+    "saving": "Saving...",
+    "date": "Delivery date (optional)",
+    "period": "Period ID (optional)",
+    "reload": "Reload deliveries",
+    "loading": "Loading deliveries...",
+    "empty": "No active subscribed deliveries match these filters. Subscription allocations must be supplied by US4.",
+    "totals": "Preparation totals",
+    "totalsHint": "Separate totals per period, offer, date, collection point, product and unit. Recorded actual totals exclude unrecorded quantities.",
+    "remaining": "Unrecorded allocations",
+    "errors": {
+      "request_failed": "Could not complete the request. Check the fields and connection, then retry.",
+      "delivery_already_recorded": "This delivery has already been recorded with different values. Reload to see the saved record.",
+      "allocation_not_found": "This allocation is unavailable or no longer active. Reload deliveries.",
+      "invalid_replacement": "Choose a product from your own catalogue in this AMAP.",
+      "resolution_required_for_shortage_only": "Choose a resolution for a shortage only."
+    }
   },
   "periods": {
     "new": "New subscription period",
@@ -56,6 +170,48 @@
       "no_delivery": "Add at least one delivery date.",
       "delivery_outside": "Delivery dates must fall inside the period.",
       "duplicate_delivery": "That delivery date is already added."
+    }
+  },
+  "subscriptions": {
+    "subtitle": "Choose what you want from each offer, on which dates, and how you will pay.",
+    "saved": "Subscription saved.",
+    "loading": "Loading…",
+    "new": "Subscribe to an offer",
+    "noOffers": "There are no open offers to subscribe to right now.",
+    "offer": "Offer",
+    "choose": "Choose an offer",
+    "collection": "Collection point",
+    "period": "Period",
+    "method": "Payment method",
+    "installments": "Payment split",
+    "installmentsOption_one": "Single payment",
+    "installmentsOption_other": "{{count}} instalments",
+    "totalPreview": "Estimated total",
+    "saving": "Saving…",
+    "submit": "Subscribe",
+    "mine": "My subscriptions",
+    "none": "You have no subscriptions yet.",
+    "methods": {
+      "cash": "Cash",
+      "transfer": "Bank transfer",
+      "mbway": "MB WAY",
+      "platform": "Through the platform"
+    },
+    "errors": {
+      "request_failed": "Something went wrong. Check your connection and try again.",
+      "no_quantity": "Enter a quantity for at least one product and date.",
+      "offer_not_found": "This offer is no longer available.",
+      "period_not_found": "The subscription period was not found.",
+      "period_not_open": "This subscription period has not started yet.",
+      "period_closed": "This subscription period is closed.",
+      "already_subscribed": "You already subscribed to this offer.",
+      "product_not_in_offer": "A product is not part of this offer.",
+      "date_not_offered": "A delivery date is not offered for that product.",
+      "payment_method_not_offered": "That payment method is not offered.",
+      "installments_not_offered": "That payment split is not offered.",
+      "duplicate_product": "A product appears twice.",
+      "duplicate_date": "A delivery date appears twice for a product.",
+      "offer_data_invalid": "This offer has incomplete data. Contact the producer."
     }
   }
 }

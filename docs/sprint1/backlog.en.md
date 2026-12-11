@@ -8,14 +8,18 @@ Roles: **Producer**, **Co-producer**, **AMAP manager** (called "Gestor" in the a
 
 | ID | Story (short) | Role | Depends on | SRS trace (draft) | Owner | Estimate | Status |
 |---|---|---|---|---|---|---|---|
-| S1-US1 | Define product catalogue (simple and composite products: name, description, photo, reference price, delivery units) | Producer | Accounts/roles | FR-19, FR-20, FR-21 (US-12, US-13) | Bendik | 12.5 h | To do |
+| S1-US1 | Define product catalogue (simple and composite products: name, description, photo, reference price, delivery units) | Producer | Accounts/roles | FR-19, FR-20, FR-21 (US-12, US-13) | Bendik | 12.5 h | Implemented; review pending |
 | S1-US2 | Define subscription period (start/end, delivery dates) and notify producers automatically | AMAP manager | Accounts/roles | FR-17, FR-18 (US-11), FR-30 (US-19) | Rodrigo | 10.5 h | To do |
 | S1-US3 | Create offer in the period (dates, products from catalogue, payment methods and instalments) | Producer | S1-US1, S1-US2 | FR-19, FR-20, FR-42 (US-12, US-24) | Joana | 12.5 h | To do |
 | S1-US4 | Subscribe to the offer (products, quantities per date, payment method and instalments) | Co-producer | S1-US3 | FR-24, FR-25 (US-14, US-15) | Rodrigo | 12.5 h | To do |
 | S1-US5 | Calculate amounts payable by co-producers and receivable by producers, carrying over balances from previous periods | AMAP manager | S1-US4, S1-US6 | FR-38, FR-39, FR-41, FR-45 (US-23, US-24, US-26) | Rodrigo | 14.5 h | To do |
-| S1-US6 | Record delivery, adjusting quantities against the subscription (positive and negative) | Producer | S1-US4 | FR-28, FR-35, FR-36 (US-18, US-22) | Bendik | 10.5 h | To do |
+| S1-US6 | Record delivery, adjusting quantities against the subscription (positive and negative) | Producer | S1-US4 | FR-28, FR-35, FR-36 (US-18, US-22) | Bendik | 10.5 h | Implemented against allocation contract; US4 integration pending |
 | S1-US7 | View KPIs: value delivered per producer, per delivery and per period; average value subscribed per co-producer per delivery and per period | AMAP manager | S1-US5, S1-US6 | FR-55 (US-33), to be confirmed | Bendik | 8.5 h | To do |
 | Enabler | Authentication and roles (Producer, Co-producer, AMAP manager), multi-AMAP data model | All | None | FR-01, FR-02 (US-01) | Joana | 8 h | To do |
+
+US1 and US3 integration: see the [catalogue acceptance criteria and product/API contract](us1-us3-contract.en.md). US1 is implemented; US3 integration and client validation remain pending.
+
+US6: see the [delivery contract](us6-delivery-contract.en.md) for SRS acceptance criteria, required US4 allocations, immutable recording, pending resolutions and US5/US7 integration. Business financial rules remain unconfirmed.
 
 Notes:
 - The Enabler is not a story in the assignment. It is listed because every story needs a signed-in user with a role; including it is a team decision to be recorded in [scrum-log](scrum/scrum-log.en.md).

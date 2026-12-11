@@ -78,3 +78,9 @@ Regras para uma base partilhada: todos veem os dados de todos, por isso combinar
 - O Habilitador é mínimo: início de sessão, `/me`, papéis e AMAP no utilizador. O registo, a recuperação de palavra-passe e a gestão de AMAPs ainda faltam à Joana.
 - As imagens dos produtos ficam no repositório GitHub (esclarecimento da reunião); a pasta e a forma de as servir definem-se com a S1-US1.
 - Sem CI. O build do frontend (`npm run build`) e os testes do backend correm-se à mão.
+
+## Catálogo de produtos (US1)
+
+O registo de entregas US6 está implementado. Ver [contrato de entregas](../docs/sprint1/us6-delivery-contract.pt.md) para alocações exigidas a US4, API, demonstração e verificação. A lista fica vazia até existirem alocações; não se inserem dados automaticamente na base partilhada.
+
+Produtores podem criar, editar e listar produtos simples/compostos e carregar fotografias. Ver [contrato US1/US3](../docs/sprint1/us1-us3-contract.pt.md) para API, decisões, persistência de imagens e verificação. Dependências de desenvolvimento/teste: `pip install -r requirements-dev.txt`. US3 e revisão de contas continuam separados.

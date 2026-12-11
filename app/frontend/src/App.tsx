@@ -4,8 +4,11 @@ import { useAuth } from "./lib/auth";
 import { MODULES } from "./lib/modules";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
-import Periods from "./pages/Periods";
 import Placeholder from "./pages/Placeholder";
+import Catalogue from "./pages/Catalogue";
+import Deliveries from "./pages/Deliveries";
+import Periods from "./pages/Periods";
+import Subscriptions from "./pages/Subscriptions";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -19,7 +22,7 @@ export default function App() {
         {/* One route per story. Swap <Placeholder> for the real page of the story.
             A role can only open the screens of its own stories. */}
         {MODULES.filter((m) => m.roles.includes(user.role)).map((m) => (
-          <Route key={m.key} path={m.path} element={m.key === "periods" ? <Periods /> : <Placeholder module={m} />} />
+          <Route key={m.key} path={m.path} element={m.key === "catalogue" ? <Catalogue /> : m.key === "deliveries" ? <Deliveries /> : m.key === "periods" ? <Periods /> : m.key === "subscriptions" ? <Subscriptions /> : <Placeholder module={m} />} />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

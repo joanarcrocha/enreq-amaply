@@ -1,0 +1,17 @@
+flowchart TD
+  A[Open available offers] --> B{Authenticated co-producer?}
+  B -->|No| C[Reject 401 or 403]
+  B -->|Yes| D[List published offers of the own AMAP]
+  D --> E[Choose offer, quantities per product and delivery date, payment method and instalments]
+  E --> F{Offer found in own AMAP and period open today?}
+  F -->|No| G[Reject 404 or 409]
+  F -->|Yes| H{Products, dates, method and instalments are offered, no duplicates, quantities above zero?}
+  H -->|No| I[Reject 422 and show the error]
+  H -->|Yes| J[Copy unit prices from the offer and compute the total]
+  J --> K{Already subscribed to this offer?}
+  K -->|Yes| L[Reject 409 already_subscribed]
+  K -->|No| M[Save subscription, unique per offer and co-producer]
+  M --> N[Publish one allocation per product and delivery date for US6 and US5]
+  N --> O{Allocations saved?}
+  O -->|No| P[Remove subscription and allocations, report error]
+  O -->|Yes| Q[Show subscription with total]

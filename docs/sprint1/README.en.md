@@ -13,6 +13,9 @@ Build the first increment of the AMAP/CSA platform (FAIR Software Solutions; pil
 | Document | Purpose | Assignment item |
 |---|---|---|
 | [backlog](backlog.en.md) | Product backlog, owners, estimates, dependencies, traceability to the SRS | Process; report 5(a) |
+| [US1-US3 contract](us1-us3-contract.en.md) | Catalogue acceptance criteria and proposed product/API contract for US3 | US1, US3; report 5 |
+| [US6 delivery contract](us6-delivery-contract.en.md) | Delivery acceptance criteria, US4 input contract, US5/US7 outputs and verification | US6; report 5 |
+| [US2, US4, US5 contract](us2-us4-us5-contract.en.md) | Periods, subscriptions and settlement: endpoints, rules, offer contract needed from US3, open points | US2, US4, US5; report 5 |
 | [story-mapping](story-mapping.en.md) | MVP / MVI1 / MVI2 / Backlog and written justification per story | Report 5(b), 5(c) |
 | [planning-meeting-agenda](scrum/03_12/planning-meeting-agenda.en.md) | Decisions to take in the team meeting, with proposals and client questions | Process (Scrum) |
 | [sprint-planning](scrum/03_12/sprint-planning.en.md) | Proposal of commitment, distribution of work and order (3 members) | Process (Scrum) |
