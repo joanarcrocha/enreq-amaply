@@ -4,7 +4,7 @@
 
 Responsável: Rodrigo Monteiro. Escrito a 9 de dezembro de 2026 sobre a branch `BETA-US6` (US1 e US6 do Bendik).
 
-**Estado: US2 e US4 implementadas de acordo com os contratos abaixo (a US5 segue noutro commit); ainda não revistas pela Joana (US3) nem validadas com o cliente.** Tudo o que está marcado como *pressuposto* é uma escolha de desenho para entregar o Sprint 1 e está na lista de pontos em aberto no fim.
+**Estado: US2, US4 e US5 implementadas de acordo com os contratos abaixo; ainda não revistas pela Joana (US3) nem validadas com o cliente.** Tudo o que está marcado como *pressuposto* é uma escolha de desenho para entregar o Sprint 1 e está na lista de pontos em aberto no fim.
 
 ## US2: período de subscrição (`/api/periods`)
 
@@ -53,6 +53,7 @@ A US3 ainda não existe, por isso isto é o mínimo de que a US4 precisa e uma p
 
 | Método e caminho | Objetivo |
 |---|---|
+| `GET /api/billing` | Última versão do acerto de cada período já calculado, do cálculo mais recente para o mais antigo |
 | `POST /api/billing/settlements` | Calcular `{period_id, as_of?}` e guardar uma nova versão. `201`; `409 nothing_to_settle` se o período não tiver subscrições nem pagamentos |
 | `GET /api/billing/settlements?period_id=` | Versões do período, da mais recente para a mais antiga |
 | `GET /api/billing/parties` | Co-produtores e produtores da AMAP |
@@ -84,6 +85,6 @@ Regras de cálculo (`settlement_calc.py`, funções puras) *(pressupostos, ver p
 ## Verificação e limites
 
 - 16 testes unitários das regras de cálculo (`tests/test_settlement_calc.py`) foram executados a 9 de dezembro de 2026 e passaram.
-- Os testes de API da US2, US4 e US5 (`test_periods.py`, `test_subscriptions.py`, `test_billing.py`, com `support_rodrigo.py`) usam a mesma base em memória isolada da US1 e US6 (`mongomock-motor`, `requirements-dev.txt`). **Foram escritos mas ainda não foram executados**, e o build TypeScript das três páginas novas também não. Correr `python -m pytest -q` em `app/backend` e `npm run build` em `app/frontend` antes de fazer merge.
+- Os testes de API da US2, US4 e US5 (`test_periods.py`, `test_subscriptions.py`, `test_billing.py`, com `support_rodrigo.py`) usam a mesma base em memória isolada da US1 e US6 (`mongomock-motor`, `requirements-dev.txt`). Passam (`python -m pytest -q` em `app/backend`) e o build TypeScript das páginas novas também (`npm run build` em `app/frontend`). Fez-se ainda uma execução manual da cadeia completa (subscrição US4, entrega US6, cálculo e pagamento US5) com os três utilizadores de demonstração.
 - Sem teste em Atlas real. As escritas pai e filho não são transacionais (ver acima).
 - Fora do âmbito: cancelar ou editar uma subscrição, datas das prestações, notificações ao co-produtor no acerto, KPIs.

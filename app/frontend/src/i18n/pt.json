@@ -213,5 +213,49 @@
       "duplicate_date": "Uma data de entrega aparece duas vezes para um produto.",
       "offer_data_invalid": "Esta oferta tem dados incompletos. Contacte o produtor."
     }
+  },
+  "billing": {
+    "subtitle": "Calcule o que cada co-produtor paga e o que cada produtor recebe.",
+    "period": "Período",
+    "calculate": "Calcular valores",
+    "paymentsTitle": "Pagamentos",
+    "paymentsHint": "Registe o dinheiro recebido de um co-produtor ou pago a um produtor. Se o período já foi calculado, os valores são recalculados automaticamente.",
+    "party": "Pessoa",
+    "chooseParty": "Escolha uma pessoa",
+    "amount": "Valor (EUR)",
+    "note": "Nota (opcional)",
+    "recordPayment": "Registar pagamento",
+    "none": "Ainda não há cálculo para este período.",
+    "result": "Cálculo, versão {{version}}",
+    "calculatedAt": "Calculado em {{date}}, entregas até {{asOf}}.",
+    "recalculateHint": "Foram registados pagamentos depois deste cálculo. Volte a calcular para os incluir.",
+    "estimated": "{{count}} linhas não tinham entrega registada e foram cobradas pela quantidade subscrita.",
+    "pending": "{{count}} linhas têm a data de entrega ainda no futuro e ainda não são cobradas.",
+    "coproducers": "Co-produtores",
+    "producers": "Produtores",
+    "name": "Nome",
+    "carryIn": "Transitado",
+    "charged": "Cobrado",
+    "paid": "Pago",
+    "payable": "A pagar",
+    "credit": "Crédito",
+    "total": "Total",
+    "earned": "Ganho",
+    "paidOut": "Pago",
+    "receivable": "A receber",
+    "history": "{{count}} cálculo(s) anterior(es) mantêm-se inalterados.",
+    "errors": {
+      "request_failed": "Algo correu mal. Verifique a ligação e tente novamente.",
+      "period_not_found": "Período não encontrado.",
+      "nothing_to_settle": "Este período não tem subscrições nem pagamentos para calcular.",
+      "party_not_found": "Pessoa não encontrada na sua AMAP.",
+      "concurrent_settlement": "Acabou de correr outro cálculo. Tente novamente.",
+      "invalid_amount": "Indique um valor maior que zero com no máximo duas casas decimais."
+    },
+    "info": {
+      "calculated": "Cálculo guardado.",
+      "payment_recorded": "Pagamento registado.",
+      "payment_recorded_recalculated": "Pagamento registado e valores recalculados."
+    }
   }
 }

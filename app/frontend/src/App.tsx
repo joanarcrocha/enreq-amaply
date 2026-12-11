@@ -9,6 +9,7 @@ import Catalogue from "./pages/Catalogue";
 import Deliveries from "./pages/Deliveries";
 import Periods from "./pages/Periods";
 import Subscriptions from "./pages/Subscriptions";
+import Billing from "./pages/Billing";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -22,7 +23,7 @@ export default function App() {
         {/* One route per story. Swap <Placeholder> for the real page of the story.
             A role can only open the screens of its own stories. */}
         {MODULES.filter((m) => m.roles.includes(user.role)).map((m) => (
-          <Route key={m.key} path={m.path} element={m.key === "catalogue" ? <Catalogue /> : m.key === "deliveries" ? <Deliveries /> : m.key === "periods" ? <Periods /> : m.key === "subscriptions" ? <Subscriptions /> : <Placeholder module={m} />} />
+          <Route key={m.key} path={m.path} element={m.key === "catalogue" ? <Catalogue /> : m.key === "deliveries" ? <Deliveries /> : m.key === "periods" ? <Periods /> : m.key === "subscriptions" ? <Subscriptions /> : m.key === "billing" ? <Billing /> : <Placeholder module={m} />} />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

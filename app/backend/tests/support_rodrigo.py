@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from mongomock_motor import AsyncMongoMockClient
 
 from amaply_api.deps import current_user
-from amaply_api.routers import deliveries, periods, subscriptions
+from amaply_api.routers import billing, deliveries, periods, subscriptions
 from amaply_api.schemas import UserPublic
 from amaply_api.services import notifications as notification_service
 
@@ -22,13 +22,14 @@ PERIOD = {"name": "Winter", "start_date": "2027-01-04", "end_date": "2027-03-26"
 class Env:
     def __init__(self, monkeypatch):
         self.db = AsyncMongoMockClient().rodrigo
-        for module in (deliveries, periods, subscriptions, notification_service):
+        for module in (billing, deliveries, periods, subscriptions, notification_service):
             monkeypatch.setattr(module, "get_db", lambda: self.db)
         monkeypatch.setattr(subscriptions, "today", lambda: TODAY)
         self.app = FastAPI()
         self.app.include_router(periods.router, prefix="/api")
         self.app.include_router(subscriptions.router, prefix="/api")
         self.app.include_router(deliveries.router, prefix="/api")
+        self.app.include_router(billing.router, prefix="/api")
         self.user = None
         self.app.dependency_overrides[current_user] = lambda: self.user
         self.client = TestClient(self.app)

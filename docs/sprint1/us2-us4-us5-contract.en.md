@@ -4,7 +4,7 @@
 
 Owner: Rodrigo Monteiro. Written 9 December 2026 on top of branch `BETA-US6` (US1 and US6 by Bendik).
 
-**Status: US2 and US4 implemented against the contracts below (US5 follows in a later commit); not yet reviewed by Joana (US3) or validated with the client.** Everything marked *assumption* is a design choice made to deliver Sprint 1 and is listed in the open points at the end.
+**Status: US2, US4 and US5 implemented against the contracts below; not yet reviewed by Joana (US3) or validated with the client.** Everything marked *assumption* is a design choice made to deliver Sprint 1 and is listed in the open points at the end.
 
 ## US2: subscription period (`/api/periods`)
 
@@ -53,6 +53,7 @@ US3 does not exist yet, so this is the minimum US4 needs and a proposal for Joan
 
 | Method and path | Purpose |
 |---|---|
+| `GET /api/billing` | Latest version of the settlement of every period already settled, newest calculation first |
 | `POST /api/billing/settlements` | Calculate `{period_id, as_of?}` and save a new version. `201`; `409 nothing_to_settle` if the period has no subscriptions or payments |
 | `GET /api/billing/settlements?period_id=` | Versions of the period, newest first |
 | `GET /api/billing/parties` | Co-producers and producers of the AMAP |
@@ -84,6 +85,6 @@ Calculation rules (`settlement_calc.py`, pure functions) *(assumptions, see open
 ## Verification and limits
 
 - 16 unit tests of the settlement rules (`tests/test_settlement_calc.py`) were run on 9 December 2026 and passed.
-- API tests for US2, US4 and US5 (`test_periods.py`, `test_subscriptions.py`, `test_billing.py`, with `support_rodrigo.py`) use the same isolated in-memory database as US1 and US6 (`mongomock-motor`, `requirements-dev.txt`). **They were written but not run yet**, and the TypeScript build of the three new pages was not run either. Run `python -m pytest -q` in `app/backend` and `npm run build` in `app/frontend` before merging.
+- API tests for US2, US4 and US5 (`test_periods.py`, `test_subscriptions.py`, `test_billing.py`, with `support_rodrigo.py`) use the same isolated in-memory database as US1 and US6 (`mongomock-motor`, `requirements-dev.txt`). They pass (`python -m pytest -q` in `app/backend`) and the TypeScript build of the new pages passes (`npm run build` in `app/frontend`). A manual run of the whole chain (US4 subscription, US6 delivery, US5 settlement and payment) was also done with the three demo users.
 - No live Atlas test. Parent and child writes are not transactional (see above).
 - Not covered: cancelling a subscription, editing one, instalment dates, notifications to the co-producer on settlement, KPIs.

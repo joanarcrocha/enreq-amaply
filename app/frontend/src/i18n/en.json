@@ -213,5 +213,49 @@
       "duplicate_date": "A delivery date appears twice for a product.",
       "offer_data_invalid": "This offer has incomplete data. Contact the producer."
     }
+  },
+  "billing": {
+    "subtitle": "Calculate what each co-producer pays and each producer receives.",
+    "period": "Period",
+    "calculate": "Calculate amounts",
+    "paymentsTitle": "Payments",
+    "paymentsHint": "Record money received from a co-producer or paid to a producer. If the period was already calculated, the amounts are recalculated automatically.",
+    "party": "Person",
+    "chooseParty": "Choose a person",
+    "amount": "Amount (EUR)",
+    "note": "Note (optional)",
+    "recordPayment": "Record payment",
+    "none": "No calculation yet for this period.",
+    "result": "Calculation, version {{version}}",
+    "calculatedAt": "Calculated on {{date}}, deliveries up to {{asOf}}.",
+    "recalculateHint": "Payments were recorded after this calculation. Calculate again to include them.",
+    "estimated": "{{count}} lines had no recorded delivery and were charged at the subscribed quantity.",
+    "pending": "{{count}} lines have a delivery date still in the future and are not charged yet.",
+    "coproducers": "Co-producers",
+    "producers": "Producers",
+    "name": "Name",
+    "carryIn": "Carried over",
+    "charged": "Charged",
+    "paid": "Paid",
+    "payable": "To pay",
+    "credit": "Credit",
+    "total": "Total",
+    "earned": "Earned",
+    "paidOut": "Paid out",
+    "receivable": "To receive",
+    "history": "{{count}} earlier calculation(s) are kept unchanged.",
+    "errors": {
+      "request_failed": "Something went wrong. Check your connection and try again.",
+      "period_not_found": "Period not found.",
+      "nothing_to_settle": "This period has no subscriptions or payments to calculate.",
+      "party_not_found": "Person not found in your AMAP.",
+      "concurrent_settlement": "Another calculation just ran. Try again.",
+      "invalid_amount": "Enter an amount greater than zero with at most two decimals."
+    },
+    "info": {
+      "calculated": "Calculation saved.",
+      "payment_recorded": "Payment recorded.",
+      "payment_recorded_recalculated": "Payment recorded and amounts recalculated."
+    }
   }
 }
