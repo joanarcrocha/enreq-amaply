@@ -100,6 +100,7 @@ h1, h2, h3 { letter-spacing: -0.03em; margin: 0; }
 .nav a.active { color: #fff; background: var(--grad); box-shadow: 0 6px 14px rgba(22, 163, 74, 0.3); }
 .tools { display: flex; align-items: center; gap: 8px; }
 .chip { font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--grad-soft); color: var(--g-700); }
+.context-switch { border: none; cursor: pointer; font-family: inherit; appearance: auto; max-width: 16rem; }
 .user-name { font-size: 0.9rem; font-weight: 600; }
 
 .page { width: min(1120px, calc(100% - 24px)); margin: 28px auto 60px; }

@@ -1,6 +1,7 @@
 {
   "common": { "logout": "Sign out", "open": "Open", "language": "Language" },
   "roles": { "producer": "Producer", "coproducer": "Co-producer", "coordinator": "AMAP manager" },
+  "context": { "label": "Acting as", "none": "No AMAP" },
   "login": {
     "title": "Fresh food, fairly shared.",
     "subtitle": "Sign in to manage your AMAP.",

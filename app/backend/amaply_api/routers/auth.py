@@ -13,7 +13,7 @@ async def login(body: LoginIn):
     doc = await get_db().users.find_one({"email": body.email.lower()})
     if not doc or not verify_password(body.password, doc["password_hash"]):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid email or password")
-    return TokenOut(access_token=create_token(str(doc["_id"])), user=to_public(doc))
+    return TokenOut(access_token=create_token(str(doc["_id"])), user=await to_public(doc))
 
 
 @router.get("/me", response_model=UserPublic)
