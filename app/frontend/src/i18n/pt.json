@@ -257,5 +257,54 @@
       "payment_recorded": "Pagamento registado.",
       "payment_recorded_recalculated": "Pagamento registado e valores recalculados."
     }
+  },
+  "offers": {
+    "new": "Criar uma oferta",
+    "loading": "A carregar…",
+    "noPeriods": "Não há nenhum período de subscrição aberto. O gestor da AMAP tem de criar um primeiro.",
+    "noProducts": "O seu catálogo está vazio. Adicione produtos no Catálogo primeiro.",
+    "period": "Período de subscrição",
+    "choosePeriod": "Escolha um período",
+    "collectionPoint": "Ponto de recolha",
+    "collectionPlaceholder": "Onde os coprodutores recolhem os produtos",
+    "products": "Produtos do seu catálogo",
+    "basket": "cabaz sazonal",
+    "individual": "produto individual",
+    "price": "Preço por {{unit}} (catálogo: {{reference}})",
+    "dates": "Datas de entrega",
+    "methods": "Meios de pagamento",
+    "installments": "Opções de prestações",
+    "saveDraft": "Guardar rascunho",
+    "publish": "Publicar",
+    "saving": "A guardar…",
+    "mine": "As minhas ofertas",
+    "none": "Ainda não criou nenhuma oferta.",
+    "status": {
+      "draft": "Rascunho",
+      "published": "Publicada"
+    },
+    "info": {
+      "published": "Oferta publicada. Os coprodutores já podem subscrever.",
+      "drafted": "Rascunho guardado. Os coprodutores só a veem depois de a publicar."
+    },
+    "errors": {
+      "request_failed": "Algo correu mal. Verifique a ligação e tente novamente.",
+      "no_period": "Escolha um período de subscrição.",
+      "no_point": "Indique o ponto de recolha.",
+      "no_products": "Selecione pelo menos um produto.",
+      "no_dates": "Cada produto selecionado precisa de pelo menos uma data de entrega.",
+      "bad_price": "Os preços têm de ser números com até 2 casas decimais.",
+      "no_methods": "Selecione pelo menos um meio de pagamento.",
+      "no_installments": "Selecione pelo menos uma opção de prestações.",
+      "period_not_found": "O período de subscrição não foi encontrado.",
+      "period_closed": "Este período de subscrição já terminou.",
+      "product_not_in_catalogue": "Um produto já não está no seu catálogo.",
+      "stale_product": "Um produto foi alterado no catálogo entretanto. A lista foi atualizada: confirme e guarde novamente.",
+      "date_not_in_period": "Uma data de entrega não pertence ao período.",
+      "duplicate_date": "Uma data de entrega aparece duas vezes.",
+      "duplicate_product": "Um produto aparece duas vezes.",
+      "offer_not_found": "A oferta não foi encontrada.",
+      "already_published": "Esta oferta já está publicada."
+    }
   }
 }

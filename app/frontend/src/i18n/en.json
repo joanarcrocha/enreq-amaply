@@ -257,5 +257,54 @@
       "payment_recorded": "Payment recorded.",
       "payment_recorded_recalculated": "Payment recorded and amounts recalculated."
     }
+  },
+  "offers": {
+    "new": "Create an offer",
+    "loading": "Loading…",
+    "noPeriods": "There is no open subscription period. The AMAP manager has to create one first.",
+    "noProducts": "Your catalogue is empty. Add products in the Catalogue first.",
+    "period": "Subscription period",
+    "choosePeriod": "Choose a period",
+    "collectionPoint": "Collection point",
+    "collectionPlaceholder": "Where co-producers collect the products",
+    "products": "Products from your catalogue",
+    "basket": "seasonal basket",
+    "individual": "individual product",
+    "price": "Price per {{unit}} (catalogue: {{reference}})",
+    "dates": "Delivery dates",
+    "methods": "Payment methods",
+    "installments": "Instalment options",
+    "saveDraft": "Save draft",
+    "publish": "Publish",
+    "saving": "Saving…",
+    "mine": "My offers",
+    "none": "You have not created any offers yet.",
+    "status": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "info": {
+      "published": "Offer published. Co-producers can now subscribe.",
+      "drafted": "Draft saved. Co-producers will see it once you publish it."
+    },
+    "errors": {
+      "request_failed": "Something went wrong. Check your connection and try again.",
+      "no_period": "Choose a subscription period.",
+      "no_point": "Enter the collection point.",
+      "no_products": "Select at least one product.",
+      "no_dates": "Each selected product needs at least one delivery date.",
+      "bad_price": "Prices must be numbers with up to 2 decimal places.",
+      "no_methods": "Select at least one payment method.",
+      "no_installments": "Select at least one instalment option.",
+      "period_not_found": "The subscription period was not found.",
+      "period_closed": "This subscription period has already ended.",
+      "product_not_in_catalogue": "A product is no longer in your catalogue.",
+      "stale_product": "A product was changed in the catalogue meanwhile. The list was refreshed: check it and save again.",
+      "date_not_in_period": "A delivery date is not part of the period.",
+      "duplicate_date": "A delivery date appears twice.",
+      "duplicate_product": "A product appears twice.",
+      "offer_not_found": "The offer was not found.",
+      "already_published": "This offer is already published."
+    }
   }
 }

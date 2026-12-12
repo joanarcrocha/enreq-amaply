@@ -28,4 +28,5 @@ async def ensure_indexes() -> None:
     await db.subscription_allocations.create_index([("amap_id", 1), ("producer_id", 1), ("delivery_date", 1)])
     await db.deliveries.create_index([("amap_id", 1), ("producer_id", 1), ("period_id", 1)])
     await db.deliveries.create_index("notification_pending")
+    await db.offers.create_index([("amap_id", 1), ("producer_id", 1), ("period_id", 1)])
     await db.notifications.create_index([("user_id", 1), ("created_at", -1)])
