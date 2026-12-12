@@ -84,3 +84,7 @@ Rules for a shared database: everyone sees everyone's data, so agree on collecti
 US6 delivery recording is also implemented. See the [delivery contract](../docs/sprint1/us6-delivery-contract.en.md) for US4's required allocation documents, API, browser demo and verification. An empty delivery list is expected until allocations exist; no shared database is seeded automatically.
 
 Producers can now create, edit and list simple/composite products and upload photographs. See the [US1/US3 contract](../docs/sprint1/us1-us3-contract.en.md) for the API, decisions, image persistence and validation commands. Backend development/test dependencies: `pip install -r requirements-dev.txt`. US3 and the revised account model remain separate work.
+
+## Management KPIs (US7)
+
+Coordinators can select a period in Indicators to inspect delivered/subscribed values, distinct-member averages and missing-delivery coverage. See the [KPI contract](../docs/sprint1/us7-kpi-contract.en.md) for formulas and tests. The opt-in `python tests/atlas_bendik.py --browser` verifies US1/US6/US7 against the isolated Atlas test database and cleans up its own fixtures. Never commit `.env`.

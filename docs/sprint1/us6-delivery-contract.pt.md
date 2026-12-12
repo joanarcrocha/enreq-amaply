@@ -82,3 +82,7 @@ Verificado em 8 de dezembro de 2026: 47 testes backend passaram (incluindo regre
 - [Desktop EN](screenshots/us6-desktop.en.png), [móvel PT](screenshots/us6-mobile.pt.png), [diagrama](../../artefacts/sprint1/activity-delivery.pt.mmd). Capturas com subscrições sintéticas; integração US4 real pendente.
 
 Não se inserem dados automaticamente na base partilhada. O teste de browser permite demonstração isolada reproduzível. US6 mostra subscrições reais quando US4 publicar este contrato.
+
+## Verificação Atlas posterior (12 de dezembro de 2026)
+
+US1 e US6 passaram verificação Atlas real, incluindo preservação do preço acordado, registo de entrega e repetição segura, sem alterações de código específicas para Atlas. Substitui declarações anteriores de ausência de verificação real. Ver [registo US7](us7-kpi-contract.pt.md) para âmbito, comandos, limpeza e limitações. Credenciais locais e ignoradas.

@@ -128,3 +128,7 @@ Justificação dos snapshots: preservar condições acordadas (FR-24, DR-02) per
 ## Verificação da integração
 
 Após implementar: criar/listar/consultar produto simples e composto; selecionar um componente individualmente em US3; rejeitar referências de outro produtor/AMAP e ciclos; preservar decimais/unidades ao mudar idioma; criar oferta, editar produtos de origem e confirmar condições históricas inalteradas; rejeitar seleções desatualizadas; verificar ambos os idiomas a 360 px. São verificações planeadas, não resultados de testes concluídos.
+
+## Verificação Atlas posterior (12 de dezembro de 2026)
+
+US1 e US6 passaram verificação Atlas real, incluindo preservação do preço acordado, registo de entrega e repetição segura, sem alterações de código específicas para Atlas. Substitui declarações anteriores de ausência de verificação real. Ver [registo US7](us7-kpi-contract.pt.md) para âmbito, comandos, limpeza e limitações. Credenciais locais e ignoradas.

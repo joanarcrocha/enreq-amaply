@@ -129,3 +129,7 @@ Snapshot rationale: preserve agreed terms (FR-24, DR-02) while allowing catalogu
 ## Handoff verification
 
 When implemented, verify: create/list/retrieve a simple product and a composite; select a component independently in US3; reject foreign producer/AMAP references and cycles; retain decimal/unit values across language changes; create an offer, edit its source products and confirm historical offer terms remain unchanged; reject stale selections; check both languages at 360 px. These are planned checks, not completed test results.
+
+## Live Atlas follow-up (12 December 2026)
+
+US1 and US6 passed the real Atlas verification, including agreed-price preservation, delivery recording and repeat safety, without Atlas-specific code fixes. This supersedes earlier statements that no live verification had been run. See the [US7 verification record](us7-kpi-contract.en.md) for scope, reproducible commands, cleanup and remaining limits. Credentials remain local and ignored.

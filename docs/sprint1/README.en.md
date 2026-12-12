@@ -12,6 +12,7 @@ Build the first increment of the AMAP/CSA platform (FAIR Software Solutions; pil
 
 | Document | Purpose | Assignment item |
 |---|---|---|
+| [US7 KPI contract](us7-kpi-contract.en.md) | KPI formulas, acceptance criteria, Atlas verification and evidence | US7; report 5 |
 | [backlog](backlog.en.md) | Product backlog, owners, estimates, dependencies, traceability to the SRS | Process; report 5(a) |
 | [US1-US3 contract](us1-us3-contract.en.md) | Catalogue acceptance criteria and proposed product/API contract for US3 | US1, US3; report 5 |
 | [US6 delivery contract](us6-delivery-contract.en.md) | Delivery acceptance criteria, US4 input contract, US5/US7 outputs and verification | US6; report 5 |

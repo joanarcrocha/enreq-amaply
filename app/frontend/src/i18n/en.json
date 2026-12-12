@@ -306,5 +306,26 @@
       "offer_not_found": "The offer was not found.",
       "already_published": "This offer is already published."
     }
+  },
+  "kpi": {
+    "subtitle": "Review subscribed commitments and recorded deliveries.",
+    "period": "Subscription period",
+    "choose": "Choose a period",
+    "reload": "Refresh indicators",
+    "none": "Not applicable",
+    "delivered": "Recorded delivered value",
+    "subscribed": "Subscribed value",
+    "average": "Average subscribed per co-producer",
+    "members": "Distinct subscribed co-producers",
+    "recorded": "Recorded allocations",
+    "unrecorded": "Unrecorded allocations",
+    "summary": "Period totals",
+    "deliveries": "Per delivery",
+    "producers": "Per producer in the period",
+    "producer_deliveries": "Per producer and delivery",
+    "formula": "Delivered value uses recorded quantities × agreed unit prices. Averages divide subscribed value by distinct subscribed co-producers in each group. Missing delivery records are excluded from delivered value and counted separately. These Sprint 1 formulas await client validation.",
+    "error": "Could not load indicators. Check the connection or source data and refresh.",
+    "loading": "Loading indicators...",
+    "empty": "No subscription or delivery data is available for this period."
   }
 }

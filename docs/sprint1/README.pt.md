@@ -12,6 +12,7 @@ Construir o primeiro incremento da plataforma AMAP/CSA (FAIR Software Solutions;
 
 | Documento | Finalidade | Ponto do enunciado |
 |---|---|---|
+| [Contrato KPI US7](us7-kpi-contract.pt.md) | Fórmulas, critérios de aceitação, verificação Atlas e evidência | US7; relatório 5 |
 | [backlog](backlog.pt.md) | Product backlog, responsáveis, estimativas, dependências, rastreabilidade para o SRS | Processo; relatório 5(a) |
 | [Contrato US1-US3](us1-us3-contract.pt.md) | Critérios de aceitação do catálogo e proposta de contrato de produto/API para US3 | US1, US3; relatório 5 |
 | [Contrato de entregas US6](us6-delivery-contract.pt.md) | Critérios de aceitação, entrada US4, saída US5/US7 e verificação | US6; relatório 5 |

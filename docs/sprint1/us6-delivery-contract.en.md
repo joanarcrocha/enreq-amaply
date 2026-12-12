@@ -82,3 +82,7 @@ Verified on 8 December 2026: 47 backend tests passed (including US1 regression t
 - [Desktop EN](screenshots/us6-desktop.en.png), [mobile PT](screenshots/us6-mobile.pt.png), [activity diagram](../../artefacts/sprint1/activity-delivery.en.mmd). Screenshots show synthetic subscription fixtures; live US4 integration remains pending.
 
 No shared database is seeded automatically. Run the browser check for a reproducible isolated demonstration. US6 can show real subscriptions once US4 publishes the contract above.
+
+## Live Atlas follow-up (12 December 2026)
+
+US1 and US6 passed the real Atlas verification, including agreed-price preservation, delivery recording and repeat safety, without Atlas-specific code fixes. This supersedes earlier statements that no live verification had been run. See the [US7 verification record](us7-kpi-contract.en.md) for scope, reproducible commands, cleanup and remaining limits. Credentials remain local and ignored.

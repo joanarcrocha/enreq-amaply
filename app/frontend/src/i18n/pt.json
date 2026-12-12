@@ -306,5 +306,26 @@
       "offer_not_found": "A oferta não foi encontrada.",
       "already_published": "Esta oferta já está publicada."
     }
+  },
+  "kpi": {
+    "subtitle": "Consulte compromissos subscritos e entregas registadas.",
+    "period": "Período de subscrição",
+    "choose": "Escolha um período",
+    "reload": "Atualizar indicadores",
+    "none": "Não aplicável",
+    "delivered": "Valor entregue registado",
+    "subscribed": "Valor subscrito",
+    "average": "Média subscrita por co-produtor",
+    "members": "Co-produtores subscritos distintos",
+    "recorded": "Alocações registadas",
+    "unrecorded": "Alocações não registadas",
+    "summary": "Totais do período",
+    "deliveries": "Por entrega",
+    "producers": "Por produtor no período",
+    "producer_deliveries": "Por produtor e entrega",
+    "formula": "Valor entregue usa quantidades registadas × preços unitários acordados. Médias dividem o valor subscrito pelos co-produtores subscritos distintos de cada grupo. Entregas sem registo são excluídas do valor entregue e contadas separadamente. Fórmulas do Sprint 1 pendentes de validação do cliente.",
+    "error": "Não foi possível carregar indicadores. Verifique a ligação ou dados de origem e atualize.",
+    "loading": "A carregar indicadores...",
+    "empty": "Não existem dados de subscrições ou entregas neste período."
   }
 }

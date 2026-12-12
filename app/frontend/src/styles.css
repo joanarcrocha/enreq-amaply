@@ -141,6 +141,10 @@ h1, h2, h3 { letter-spacing: -0.03em; margin: 0; }
 .demo { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* Notifications */
+.kpi-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.kpi-values dt { color: var(--ink-soft); font-size: .85rem; }
+.kpi-values dd { margin: 6px 0 0; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.delivery-filters select { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
 .delivery-card, .delivery-totals, .delivery-filters { padding: 20px; margin-bottom: 20px; min-width: 0; overflow-wrap: anywhere; }
 .delivery-card h2 { font-size: 1.3rem; margin-top: 12px; }
 .delivery-card p { color: var(--ink-soft); white-space: pre-wrap; }
