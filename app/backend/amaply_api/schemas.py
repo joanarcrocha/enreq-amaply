@@ -16,12 +16,28 @@ class LoginIn(BaseModel):
     password: str
 
 
+class Membership(BaseModel):
+    """One AMAP the user belongs to and the roles held there.
+
+    SRS FR-02: one account may hold several roles. SRS FR-03: one account may
+    belong to several AMAPs. Roles are per AMAP because the SRS (section 2.2)
+    gives the example of a producer who is a co-producer of another AMAP.
+    """
+
+    amap_id: str
+    amap_name: str = ""
+    roles: list[Role]
+
+
 class UserPublic(BaseModel):
     id: str
     name: str
     email: EmailStr
-    role: Role
-    amap_id: str  # multi-AMAP: every user belongs to one AMAP and sees only its data
+    memberships: list[Membership] = []
+    # Active context of this request (chosen in the UI, sent as X-Amap-Id / X-Role).
+    # Story code keeps using user.amap_id and user.role as before.
+    amap_id: str | None = None
+    role: Role | None = None
 
 
 class TokenOut(BaseModel):

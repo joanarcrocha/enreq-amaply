@@ -37,7 +37,7 @@ npm run dev                                # http://localhost:5173
 
 Documentação da API (Swagger): http://localhost:8000/docs. Testes do backend: `.venv\Scripts\python -m pytest` em `backend`.
 
-Utilizadores de demonstração (só para desenvolvimento, palavra-passe `amaply123`): `coordinator@example.com` (gestor da AMAP), `producer@example.com`, `coproducer@example.com`. Remover o bloco de demonstração em `frontend/src/pages/Login.tsx` e mudar o `JWT_SECRET` antes de qualquer utilização real.
+Utilizadores de demonstração (só para desenvolvimento, palavra-passe `amaply123`): `coordinator@example.com` (gestor e coprodutor da AMAP Porto), `producer@example.com` (produtor na AMAP Porto, coprodutor na AMAP Braga), `coproducer@example.com` (coprodutor da AMAP Porto). Os dois primeiros mostram que uma conta pode ter vários papéis (SRS FR-02) e pertencer a várias AMAPs (SRS FR-03). Remover o bloco de demonstração em `frontend/src/pages/Login.tsx` e mudar o `JWT_SECRET` antes de qualquer utilização real.
 
 ## Base de dados partilhada (MongoDB Atlas, plano gratuito)
 
@@ -58,7 +58,15 @@ Regras para uma base partilhada: todos veem os dados de todos, por isso combinar
 ## Como cada elemento acrescenta uma história
 
 1. Mexer só nos próprios ficheiros, para evitar conflitos de merge: no backend `backend/amaply_api/routers/<módulo>.py`, no frontend uma página nova em `frontend/src/pages/`, mais os textos do módulo em `en.json` e `pt.json`.
-2. Backend: substituir o endpoint de exemplo. Filtrar sempre por `user.amap_id` (multi-AMAP) e declarar os papéis permitidos com `require_roles(...)`.
+2. Backend: substituir o endpoint de exemplo. Filtrar sempre por `user.amap_id` (multi-AMAP) e declarar os papéis permitidos com `require_roles(...)`. `user.amap_id` e `user.role` são a AMAP e o papel com que o utilizador está a atuar (ver abaixo).
+
+### Contas, AMAPs e papéis
+
+Fonte: SRS FR-02 (uma conta pode ter vários papéis) e FR-03 (uma conta pode pertencer a várias AMAPs). A secção 2.2 do SRS dá o exemplo de um produtor que é coprodutor de outra AMAP, por isso os papéis guardam-se por AMAP: cada documento de utilizador tem `memberships: [{amap_id, roles: [...]}]` e os nomes das AMAPs estão na coleção `amaps`.
+
+Cada pedido atua numa AMAP e num papel de cada vez. A interface mostra um seletor junto às notificações quando o utilizador tem mais de uma opção e envia a escolha nos cabeçalhos `X-Amap-Id` e `X-Role`. O backend (`deps.py`, `current_user`) valida-a contra as memberships e recusa com 403 uma AMAP ou um papel que o utilizador não tenha; sem cabeçalhos usa a primeira AMAP e o seu primeiro papel. Porquê este desenho: o código das histórias escrito antes desta alteração continua a funcionar, porque continua a ler um único `user.amap_id` e `user.role`, e uma pessoa que é produtora e coprodutora vê apenas os ecrãs do papel escolhido, conforme o controlo de acesso por papel (NFR-S-04).
+
+Para consultar utilizadores, não filtrar por `amap_id`/`role` do documento do utilizador; usar as funções de `deps.py`: `members_filter(amap_id, role)` (por exemplo `db.users.find(members_filter(user.amap_id, Role.producer))`) e `roles_in(user_doc, amap_id)`. Durante a transição, o seed continua a escrever os campos antigos `amap_id` e `role` com a primeira membership; serão removidos quando todas as histórias usarem estas funções.
 3. Frontend: em `frontend/src/App.tsx`, trocar `<Placeholder module={m} />` pela página real do módulo. A navegação, o cartão do painel e a proteção por papel já vêm de `frontend/src/lib/modules.ts`.
 4. Usar os auxiliares `api()` (`lib/api.ts`) e `useAuth()` (`lib/auth.tsx`); reutilizar as classes CSS `glass`, `btn`, `field`, `grid`, `tile`, `badge`.
 5. Git: um ramo por história, merge após revisão cruzada (decisão da reunião).
@@ -75,6 +83,6 @@ Regras para uma base partilhada: todos veem os dados de todos, por isso combinar
 
 ## O que ainda não está feito
 
-- O Habilitador é mínimo: início de sessão, `/me`, papéis e AMAP no utilizador. O registo, a recuperação de palavra-passe e a gestão de AMAPs ainda faltam à Joana.
+- O Habilitador é mínimo: início de sessão, `/me`, várias AMAPs e papéis por conta, com seletor do ativo. O registo, a recuperação de palavra-passe e a gestão de AMAPs ainda faltam à Joana.
 - As imagens dos produtos ficam no repositório GitHub (esclarecimento da reunião); a pasta e a forma de as servir definem-se com a S1-US1.
 - Sem CI. O build do frontend (`npm run build`) e os testes do backend correm-se à mão.

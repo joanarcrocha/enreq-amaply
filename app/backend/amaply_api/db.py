@@ -24,4 +24,5 @@ async def disconnect() -> None:
 async def ensure_indexes() -> None:
     db = get_db()
     await db.users.create_index("email", unique=True)
+    await db.users.create_index("memberships.amap_id")
     await db.notifications.create_index([("user_id", 1), ("created_at", -1)])

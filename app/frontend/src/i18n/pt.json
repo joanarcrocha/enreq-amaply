@@ -1,6 +1,7 @@
 {
   "common": { "logout": "Terminar sessão", "open": "Abrir", "language": "Idioma" },
   "roles": { "producer": "Produtor", "coproducer": "Co-produtor", "coordinator": "Gestor da AMAP" },
+  "context": { "label": "A atuar como", "none": "Sem AMAP" },
   "login": {
     "title": "Alimentos frescos, partilhados com justiça.",
     "subtitle": "Inicie sessão para gerir a sua AMAP.",

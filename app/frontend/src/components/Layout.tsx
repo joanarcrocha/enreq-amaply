@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../lib/auth";
 import { MODULES } from "../lib/modules";
 import Background from "./Background";
+import ContextSwitch from "./ContextSwitch";
 import LanguageSwitch from "./LanguageSwitch";
 import Logo from "./Logo";
 import NotificationBell from "./NotificationBell";
@@ -34,7 +35,7 @@ export default function Layout() {
         <div className="tools">
           <NotificationBell />
           <LanguageSwitch />
-          <span className="chip">{t(`roles.${user!.role}`)}</span>
+          <ContextSwitch />
           <button className="btn btn-ghost" onClick={logout}>{t("common.logout")}</button>
         </div>
       </motion.header>

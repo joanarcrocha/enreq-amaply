@@ -37,7 +37,7 @@ npm run dev                                # http://localhost:5173
 
 API documentation (Swagger): http://localhost:8000/docs. Backend tests: `.venv\Scripts\python -m pytest` in `backend`.
 
-Demo users (development only, password `amaply123`): `coordinator@example.com` (AMAP manager), `producer@example.com`, `coproducer@example.com`. Remove the demo block in `frontend/src/pages/Login.tsx` and change `JWT_SECRET` before any real deployment.
+Demo users (development only, password `amaply123`): `coordinator@example.com` (AMAP manager and co-producer of AMAP Porto), `producer@example.com` (producer in AMAP Porto, co-producer in AMAP Braga), `coproducer@example.com` (co-producer of AMAP Porto). The first two show that one account can hold several roles (SRS FR-02) and belong to several AMAPs (SRS FR-03). Remove the demo block in `frontend/src/pages/Login.tsx` and change `JWT_SECRET` before any real deployment.
 
 ## Shared database (MongoDB Atlas, free tier)
 
@@ -58,7 +58,15 @@ Rules for a shared database: everyone sees everyone's data, so agree on collecti
 ## How each member adds a story
 
 1. Own files only, to avoid merge conflicts: backend `backend/amaply_api/routers/<module>.py`, frontend a new page in `frontend/src/pages/`, plus the texts of the module in `en.json` and `pt.json`.
-2. Backend: replace the stub endpoint. Always filter by `user.amap_id` (multi-AMAP) and declare the allowed roles with `require_roles(...)`.
+2. Backend: replace the stub endpoint. Always filter by `user.amap_id` (multi-AMAP) and declare the allowed roles with `require_roles(...)`. `user.amap_id` and `user.role` are the AMAP and role the user is acting in now (see below).
+
+### Accounts, AMAPs and roles
+
+Source: SRS FR-02 (one account may hold several roles) and FR-03 (one account may belong to several AMAPs). Section 2.2 of the SRS gives the example of a producer who is a co-producer of another AMAP, so roles are stored per AMAP: each user document has `memberships: [{amap_id, roles: [...]}]`, and AMAP names are in the `amaps` collection.
+
+A request acts in one AMAP and one role at a time. The interface shows a selector next to the notifications when the user has more than one option, and sends the choice in the headers `X-Amap-Id` and `X-Role`. The backend (`deps.py`, `current_user`) checks it against the memberships and refuses with 403 an AMAP or role the user does not hold; without headers it uses the first AMAP and its first role. Why this design: the story code written before this change keeps working, because it still reads a single `user.amap_id` and `user.role`, and a person who is producer and co-producer sees only the screens of the role chosen, as decided for role-based access (NFR-S-04).
+
+To query users, do not filter on `amap_id`/`role` of the user document; use the helpers in `deps.py`: `members_filter(amap_id, role)` (for example `db.users.find(members_filter(user.amap_id, Role.producer))`) and `roles_in(user_doc, amap_id)`. For the transition, the seed still writes the old fields `amap_id` and `role` with the first membership; they will be removed once every story uses the helpers.
 3. Frontend: in `frontend/src/App.tsx`, swap `<Placeholder module={m} />` for the real page of the module. Navigation, dashboard card and role protection already come from `frontend/src/lib/modules.ts`.
 4. Use the helpers `api()` (`lib/api.ts`) and `useAuth()` (`lib/auth.tsx`); reuse the CSS classes `glass`, `btn`, `field`, `grid`, `tile`, `badge`.
 5. Git: one branch per story, merge after cross review (meeting decision).
@@ -75,6 +83,6 @@ Rules for a shared database: everyone sees everyone's data, so agree on collecti
 
 ## What is not done yet
 
-- The Enabler is minimal: login, `/me`, roles and AMAP on the user. Registration, password reset and AMAP management are still to be built by Joana.
+- The Enabler is minimal: login, `/me`, several AMAPs and roles per account with a selector of the active one. Registration, password reset and AMAP management are still to be built by Joana.
 - Product images go in the GitHub repository (meeting clarification); the folder and serving are to be defined with S1-US1.
 - No CI. The frontend build (`npm run build`) and the backend tests are run by hand.

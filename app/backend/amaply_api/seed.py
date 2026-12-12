@@ -1,6 +1,8 @@
 ﻿"""Demo data for development. Run from app/backend:  python -m amaply_api.seed
 
-Creates one AMAP and one user per role. Passwords are for local development only.
+Creates two AMAPs and three users. Two of them show the SRS rules on accounts:
+one account may hold several roles (FR-02) and belong to several AMAPs (FR-03).
+Passwords are for local development only.
 """
 
 import asyncio
@@ -8,27 +10,47 @@ import asyncio
 from . import db
 from .security import hash_password
 
-AMAP_ID = "amap-porto"
 PASSWORD = "amaply123"
+AMAPS = [
+    ("amap-porto", "AMAP Porto"),
+    ("amap-braga", "AMAP Braga"),
+]
 USERS = [
-    ("Ana Coordinator", "coordinator@example.com", "coordinator"),
-    ("Paulo Producer", "producer@example.com", "producer"),
-    ("Clara Co-producer", "coproducer@example.com", "coproducer"),
+    # AMAP manager who is also a co-producer of the same AMAP (SRS 2.2: "a co-producer can also be the coordinator")
+    ("Ana Coordinator", "coordinator@example.com",
+     [{"amap_id": "amap-porto", "roles": ["coordinator", "coproducer"]}]),
+    # Producer in Porto who is a co-producer in Braga (SRS 2.2 example)
+    ("Paulo Producer", "producer@example.com",
+     [{"amap_id": "amap-porto", "roles": ["producer"]},
+      {"amap_id": "amap-braga", "roles": ["coproducer"]}]),
+    ("Clara Co-producer", "coproducer@example.com",
+     [{"amap_id": "amap-porto", "roles": ["coproducer"]}]),
 ]
 
 
 async def main() -> None:
     db.connect()
     await db.ensure_indexes()
-    users = db.get_db().users
-    for name, email, role in USERS:
-        await users.update_one(
+    database = db.get_db()
+    for amap_id, name in AMAPS:
+        await database.amaps.update_one({"_id": amap_id}, {"$set": {"name": name}}, upsert=True)
+    for name, email, memberships in USERS:
+        first = memberships[0]
+        await database.users.update_one(
             {"email": email},
-            {"$set": {"name": name, "role": role, "amap_id": AMAP_ID,
-                      "password_hash": hash_password(PASSWORD)}},
+            {"$set": {
+                "name": name,
+                "memberships": memberships,
+                # Transitional copy of the first membership in the old single-AMAP fields,
+                # so story branches written before this change keep working until merged.
+                # Remove once every story uses members_filter / roles_in (deps.py).
+                "amap_id": first["amap_id"],
+                "role": first["roles"][0],
+                "password_hash": hash_password(PASSWORD),
+            }},
             upsert=True,
         )
-    print(f"Seeded {len(USERS)} users in AMAP '{AMAP_ID}' (password: {PASSWORD})")
+    print(f"Seeded {len(AMAPS)} AMAPs and {len(USERS)} users (password: {PASSWORD})")
     await db.disconnect()
 
 
