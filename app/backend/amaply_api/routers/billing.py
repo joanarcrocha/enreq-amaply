@@ -22,7 +22,7 @@ from pymongo.errors import DuplicateKeyError
 
 from ..billing_models import PaymentIn, SettlementIn
 from ..db import get_db
-from ..deps import require_roles
+from ..deps import members_filter, require_roles, roles_in
 from ..schemas import Role, UserPublic
 from ..settlement_calc import compute_settlement
 from .periods import find_period
@@ -71,7 +71,7 @@ async def calculate(body: SettlementIn, user: UserPublic = manager):
     if not allocations and not payments:
         raise HTTPException(409, "nothing_to_settle")
     deliveries = {d["_id"]: d async for d in db.deliveries.find(scope)}
-    names = {str(u["_id"]): u["name"] async for u in db.users.find({"amap_id": user.amap_id})}
+    names = {str(u["_id"]): u["name"] async for u in db.users.find(members_filter(user.amap_id))}
     previous, previous_id = await previous_closing(user.amap_id, period)
     as_of = body.as_of or datetime.now(timezone.utc).date()
 
@@ -97,10 +97,20 @@ async def list_settlements(period_id: str, user: UserPublic = manager):
     return [public(d) async for d in cursor]
 
 
+def party_role(doc: dict, amap_id: str) -> str:
+    """Role under which a user takes part in settlements of one AMAP.
+
+    A person who is both co-producer and producer there is listed once, as
+    co-producer (the first match), because a payment has a single party_role.
+    """
+    held = roles_in(doc, amap_id)
+    return next(r for r in ("coproducer", "producer") if r in held)
+
+
 @router.get("/parties")
 async def parties(user: UserPublic = manager):
-    cursor = get_db().users.find({"amap_id": user.amap_id, "role": {"$in": ["coproducer", "producer"]}})
-    found = [{"id": str(u["_id"]), "name": u["name"], "role": u["role"]} async for u in cursor]
+    cursor = get_db().users.find({"$or": [members_filter(user.amap_id, "coproducer"), members_filter(user.amap_id, "producer")]})
+    found = [{"id": str(u["_id"]), "name": u["name"], "role": party_role(u, user.amap_id)} async for u in cursor]
     return sorted(found, key=lambda u: (u["role"], u["name"]))
 
 
@@ -113,12 +123,12 @@ async def record_payment(body: PaymentIn, user: UserPublic = manager):
         party_oid = ObjectId(body.party_id)
     except (InvalidId, TypeError):
         raise HTTPException(404, "party_not_found")
-    party = await db.users.find_one({"_id": party_oid, "amap_id": user.amap_id,
-                                     "role": {"$in": ["coproducer", "producer"]}})
+    party = await db.users.find_one({"_id": party_oid, "$or": [members_filter(user.amap_id, "coproducer"),
+                                                                members_filter(user.amap_id, "producer")]})
     if not party:
         raise HTTPException(404, "party_not_found")
     doc = {"amap_id": user.amap_id, "period_id": body.period_id, "party_id": body.party_id,
-           "party_role": party["role"], "party_name": party["name"], "amount": str(body.amount),
+           "party_role": party_role(party, user.amap_id), "party_name": party["name"], "amount": str(body.amount),
            "note": body.note, "recorded_by": user.id, "recorded_at": datetime.now(timezone.utc).isoformat()}
     doc["_id"] = (await db.payments.insert_one(doc)).inserted_id
     return public(doc)

@@ -21,7 +21,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ..db import get_db
-from ..deps import current_user, require_roles
+from ..deps import current_user, members_filter, require_roles
 from ..schemas import Role, UserPublic
 from ..services.notifications import notify
 
@@ -88,7 +88,7 @@ async def create_period(body: PeriodIn, user: UserPublic = Depends(require_roles
 
     producer_ids = [
         str(p["_id"])
-        async for p in db.users.find({"amap_id": user.amap_id, "role": Role.producer.value}, {"_id": 1})
+        async for p in db.users.find(members_filter(user.amap_id, Role.producer), {"_id": 1})
     ]
     await notify(producer_ids, "period_opened", name=body.name)
     # Recorded after the notifications went out, so a failure in notify() leaves 0 here.
