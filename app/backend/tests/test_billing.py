@@ -101,7 +101,7 @@ def test_balance_is_carried_over_to_the_next_period(env, monkeypatch):
          "unit_price": {"amount": "2.00", "currency": "EUR"}, "delivery_dates": ["2027-04-15"]}])
     monkeypatch.setattr(subscriptions, "today", lambda: date(2027, 4, 2))
     env.login(Role.coproducer, env.clara, "Clara")
-    body = {"offer_id": "offer-2", "payment": {"method": "cash", "installments": 1},
+    body = {"offer_id": "offer-2", "payment": {"method": "mbway", "installments": 1},
             "lines": [{"product_id": "carrots", "deliveries": [{"delivery_date": "2027-04-15", "quantity": "1"}]}]}
     assert env.client.post("/api/subscriptions", json=body).status_code == 201
     second = settle(env, period=period2, as_of="2027-05-01").json()

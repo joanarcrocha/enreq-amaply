@@ -43,7 +43,7 @@ US3 does not exist yet, so this is the minimum US4 needs and a proposal for Joan
   "status": "published", "collection_point": "Porto collection point",
   "items": [{ "product_id": "catalogue-product-id", "product_name": "Carrots", "unit": "kg",
               "unit_price": { "amount": "2.50", "currency": "EUR" }, "delivery_dates": ["2027-01-15"] }],
-  "payment_methods": ["cash", "platform"], "installment_options": [1, 2]
+  "payment_methods": ["mbway", "transfer"], "installment_options": [1, 2]
 }
 ```
 

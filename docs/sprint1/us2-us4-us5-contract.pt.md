@@ -43,7 +43,7 @@ A US3 ainda não existe, por isso isto é o mínimo de que a US4 precisa e uma p
   "status": "published", "collection_point": "Ponto de recolha do Porto",
   "items": [{ "product_id": "catalogue-product-id", "product_name": "Cenouras", "unit": "kg",
               "unit_price": { "amount": "2.50", "currency": "EUR" }, "delivery_dates": ["2027-01-15"] }],
-  "payment_methods": ["cash", "platform"], "installment_options": [1, 2]
+  "payment_methods": ["mbway", "transfer"], "installment_options": [1, 2]
 }
 ```
 
