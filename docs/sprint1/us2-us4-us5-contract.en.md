@@ -43,7 +43,7 @@ US3 does not exist yet, so this is the minimum US4 needs and a proposal for Joan
   "status": "published", "collection_point": "Porto collection point",
   "items": [{ "product_id": "catalogue-product-id", "product_name": "Carrots", "unit": "kg",
               "unit_price": { "amount": "2.50", "currency": "EUR" }, "delivery_dates": ["2027-01-15"] }],
-  "payment_methods": ["cash", "platform"], "installment_options": [1, 2]
+  "payment_methods": ["mbway", "transfer"], "installment_options": [1, 2]
 }
 ```
 
@@ -86,5 +86,6 @@ Calculation rules (`settlement_calc.py`, pure functions) *(assumptions, see open
 
 - 16 unit tests of the settlement rules (`tests/test_settlement_calc.py`) were run on 9 December 2026 and passed.
 - API tests for US2, US4 and US5 (`test_periods.py`, `test_subscriptions.py`, `test_billing.py`, with `support_rodrigo.py`) use the same isolated in-memory database as US1 and US6 (`mongomock-motor`, `requirements-dev.txt`). They pass (`python -m pytest -q` in `app/backend`) and the TypeScript build of the new pages passes (`npm run build` in `app/frontend`). A manual run of the whole chain (US4 subscription, US6 delivery, US5 settlement and payment) was also done with the three demo users.
+- Evidence: screenshots taken on 13 December 2026 with the demo data (Playwright, synthetic data, no real users). US2: [form](screenshots/us2-form.en.png), [period created](screenshots/us2-created.en.png), [notice seen by the producer](screenshots/us2-notification.en.png). US4: [form](screenshots/us4-form.en.png), [subscription saved](screenshots/us4-saved.en.png), [allocations seen by the producer](screenshots/us4-deliveries.en.png). US5: [calculation](screenshots/us5-calculated.en.png), [payment and recalculation](screenshots/us5-payment.en.png). The same screenshots in Portuguese use the suffix `.pt.png`. Activity diagrams: [US2](../../artefacts/sprint1/activity-period.en.mmd), [US4](../../artefacts/sprint1/activity-subscription.en.mmd), [US5](../../artefacts/sprint1/activity-settlement.en.mmd).
 - No live Atlas test. Parent and child writes are not transactional (see above).
 - Not covered: cancelling a subscription, editing one, instalment dates, notifications to the co-producer on settlement, KPIs.

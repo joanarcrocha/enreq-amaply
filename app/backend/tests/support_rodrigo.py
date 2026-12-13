@@ -59,7 +59,7 @@ class Env:
                 {"product_id": "eggs", "product_name": "Eggs", "unit": "unit",
                  "unit_price": {"amount": "0.40", "currency": "EUR"}, "delivery_dates": ["2027-01-15"]},
             ],
-            "payment_methods": ["cash", "platform"], "installment_options": [1, 2], **over,
+            "payment_methods": ["mbway", "transfer"], "installment_options": [1, 2], **over,
         }
         self.run(self.db.offers.insert_one(doc))
         return doc
@@ -76,7 +76,7 @@ def subscription_body(offer_id="offer-1", **over):
                                                       {"delivery_date": "2027-01-29", "quantity": "1.5"}]},
             {"product_id": "eggs", "deliveries": [{"delivery_date": "2027-01-15", "quantity": "3"}]},
         ],
-        "payment": {"method": "cash", "installments": 2},
+        "payment": {"method": "mbway", "installments": 2},
     }
     body.update(over)
     return body

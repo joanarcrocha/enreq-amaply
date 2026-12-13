@@ -29,7 +29,7 @@ def test_subscribing_saves_the_subscription_with_total_and_payment_choice(env):
     assert r.status_code == 201
     body = r.json()
     assert body["total_amount"] == "9.95"  # 2*2.50 + 1.5*2.50 + 3*0.40
-    assert body["payment"] == {"method": "cash", "installments": 2}
+    assert body["payment"] == {"method": "mbway", "installments": 2}
     assert body["id"] == f"offer-1:{env.clara}"
     assert [d["amount"] for d in body["lines"][0]["deliveries"]] == ["5.00", "3.75"]
 
@@ -83,7 +83,7 @@ def test_only_co_producers_can_subscribe(env, role):
     ({"lines": [{"product_id": "eggs", "deliveries": [{"delivery_date": "2027-01-29", "quantity": "1"}]}]},
      "date_not_offered"),
     ({"payment": {"method": "bitcoin", "installments": 1}}, "payment_method_not_offered"),
-    ({"payment": {"method": "cash", "installments": 5}}, "installments_not_offered"),
+    ({"payment": {"method": "mbway", "installments": 5}}, "installments_not_offered"),
     ({"lines": [{"product_id": "eggs", "deliveries": [{"delivery_date": "2027-01-15", "quantity": "1"}]},
                 {"product_id": "eggs", "deliveries": [{"delivery_date": "2027-01-15", "quantity": "1"}]}]},
      "duplicate_product"),
