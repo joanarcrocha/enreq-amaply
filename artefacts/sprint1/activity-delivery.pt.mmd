@@ -1,0 +1,19 @@
+flowchart TD
+  A[Abrir preparação de entrega] --> B{Produtor autenticado?}
+  B -->|Não| C[Rejeitar]
+  B -->|Sim| D[Listar alocações ativas do produtor e AMAP autorizados]
+  D --> E[Consultar quantidade prevista e introduzir real]
+  E --> F{Falta?}
+  F -->|Sim| G[Escolher substituição, reembolso ou crédito; execução pendente]
+  F -->|Não| H[Não inferir ajuste financeiro]
+  G --> I[Validar unidades, referências e propriedade]
+  H --> I
+  I --> J{Já registado?}
+  J -->|Pedido igual| K[Devolver registo; repetir notificação]
+  J -->|Pedido diferente| L[Conflito: recarregar]
+  J -->|Não| M[Inserir snapshot imutável do compromisso e real com intenção de notificar]
+  M --> N[Notificar co-produtor afetado e resolução escolhida]
+  N --> O{Notificação enviada?}
+  O -->|Não| P[Manter pendente; repetir a cada 30 segundos]
+  O -->|Sim| Q[Marcar notificação enviada]
+  P --> N

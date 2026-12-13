@@ -1,0 +1,16 @@
+flowchart TD
+  A[Abrir Ofertas] --> B{Produtor autenticado da AMAP?}
+  B -->|Não| C[Recusar 401 ou 403]
+  B -->|Sim| D[Carregar períodos abertos da AMAP, catálogo próprio e ofertas próprias]
+  D --> E[Escolher período, ponto de recolha, produtos com preço e datas de entrega, meios de pagamento e opções de prestações]
+  E --> F{Período da AMAP e ainda não terminado?}
+  F -->|Não| G[Recusar 404 period_not_found ou 409 period_closed]
+  F -->|Sim| H{Cada produto do catálogo próprio, mesma versão, datas do período, sem repetições?}
+  H -->|Não| I[Recusar 422 ou 409 stale_product e atualizar o catálogo]
+  H -->|Sim| J[Copiar uma fotografia de cada produto do catálogo para a oferta]
+  J --> K{Publicar agora?}
+  K -->|Não| L[Guardar como rascunho, invisível para os coprodutores]
+  L --> M[O produtor publica o rascunho mais tarde]
+  K -->|Sim| N[Guardar como publicada]
+  M --> N
+  N --> O[Os coprodutores veem a oferta na US4 e podem subscrever]

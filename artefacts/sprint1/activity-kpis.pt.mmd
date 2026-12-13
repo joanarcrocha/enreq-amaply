@@ -1,0 +1,10 @@
+flowchart TD
+  A[Abrir indicadores de gestão] --> B{Coordenador autenticado?}
+  B -->|Não| C[Rejeitar]
+  B -->|Sim| D[Selecionar período da AMAP autorizada]
+  D --> E[Ler compromissos ativos e snapshots imutáveis de entrega]
+  E --> F[Validar quantidades e preços acordados]
+  F --> G[Agrupar por moeda, data e ponto, e produtor]
+  G --> H[Somar linhas arredondadas e contar membros subscritos distintos]
+  H --> I[Calcular médias; mostrar cobertura em falta e médias indefinidas]
+  I --> J[Apresentar datas e valores regionais no idioma escolhido]

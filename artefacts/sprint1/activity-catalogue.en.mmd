@@ -1,0 +1,16 @@
+flowchart TD
+  A[Open catalogue] --> B{Authenticated producer?}
+  B -->|No| C[Reject request]
+  B -->|Yes| D[List products scoped to producer and authorised AMAP]
+  D --> E[Create or edit product]
+  E --> F[Upload and validate photograph]
+  F --> G[Enter description, unit, reference price and type]
+  G --> H{Composite?}
+  H -->|Yes| I[Select own simple products and optional reference quantities]
+  H -->|No| J[Save]
+  I --> J
+  J --> K{Fields, ownership, references and version valid?}
+  K -->|No| L[Show translated error; preserve form]
+  L --> E
+  K -->|Yes| M[Persist product and increment version on edit]
+  M --> D

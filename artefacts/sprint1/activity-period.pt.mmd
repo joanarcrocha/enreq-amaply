@@ -1,0 +1,11 @@
+flowchart TD
+  A[Abrir períodos de subscrição] --> B{Gestor da AMAP autenticado?}
+  B -->|Não| C[Rejeitar 401 ou 403]
+  B -->|Sim| D[Indicar nome, início, fim e datas de entrega]
+  D --> E{Fim depois do início, pelo menos uma data de entrega, únicas e dentro do período?}
+  E -->|Não| F[Rejeitar 422 e mostrar o erro]
+  E -->|Sim| G[Guardar o período com a AMAP do utilizador autenticado]
+  G --> H[Obter os produtores da mesma AMAP]
+  H --> I[Criar uma notificação na aplicação por produtor: period_opened]
+  I --> J[Registar quantos produtores foram notificados]
+  J --> K[Os produtores veem a notificação no sino em 15 segundos]
