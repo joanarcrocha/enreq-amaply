@@ -1,0 +1,16 @@
+flowchart TD
+  A[Open amounts for a period] --> B{Authenticated coordinator of the AMAP?}
+  B -->|No| C[Reject 401 or 403]
+  B -->|Yes| D[Optionally record payments received from co-producers or paid to producers]
+  D --> E[Trigger the calculation for the period]
+  E --> F{Period of the own AMAP?}
+  F -->|No| G[Reject 404]
+  F -->|Yes| H[Read allocations, delivery records and payments of the period]
+  H --> I{Anything to calculate?}
+  I -->|No| J[Reject 409 nothing_to_settle]
+  I -->|Yes| K[Read closing balances of the latest earlier settled period]
+  K --> L[Charge delivered quantity, or subscribed quantity if the date passed without a record]
+  L --> M[Co-producer: carried in + paid - charged gives amount payable or credit]
+  M --> N[Producer: carried in + earned - paid out gives amount receivable]
+  N --> O[Save as a new immutable version with who, when and as-of date]
+  O --> P[Show balances; earlier versions stay unchanged]

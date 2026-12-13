@@ -1,0 +1,10 @@
+flowchart TD
+  A[Open management indicators] --> B{Authenticated coordinator?}
+  B -->|No| C[Reject]
+  B -->|Yes| D[Select an authorised AMAP period]
+  D --> E[Read active commitments and immutable delivery snapshots]
+  E --> F[Validate quantities and agreed prices]
+  F --> G[Group separately by currency, date and point, and producer]
+  G --> H[Sum rounded line values and count distinct subscribed members]
+  H --> I[Calculate averages; show missing coverage and undefined averages]
+  I --> J[Display regional dates and money in selected language]

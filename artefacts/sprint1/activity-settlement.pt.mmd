@@ -1,0 +1,16 @@
+flowchart TD
+  A[Abrir valores de um período] --> B{Gestor da AMAP autenticado?}
+  B -->|Não| C[Rejeitar 401 ou 403]
+  B -->|Sim| D[Opcionalmente registar pagamentos recebidos de co-produtores ou pagos a produtores]
+  D --> E[Despoletar o cálculo do período]
+  E --> F{Período da própria AMAP?}
+  F -->|Não| G[Rejeitar 404]
+  F -->|Sim| H[Ler alocações, registos de entrega e pagamentos do período]
+  H --> I{Há algo para calcular?}
+  I -->|Não| J[Rejeitar 409 nothing_to_settle]
+  I -->|Sim| K[Ler os saldos finais do último período anterior calculado]
+  K --> L[Cobrar a quantidade entregue, ou a subscrita se a data passou sem registo]
+  L --> M[Co-produtor: transitado + pago - cobrado dá valor a pagar ou crédito]
+  M --> N[Produtor: transitado + ganho - pago dá valor a receber]
+  N --> O[Guardar como nova versão imutável com quem, quando e data de referência]
+  O --> P[Mostrar saldos; as versões anteriores não se alteram]

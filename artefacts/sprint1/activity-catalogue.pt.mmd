@@ -1,0 +1,16 @@
+flowchart TD
+  A[Abrir catálogo] --> B{Produtor autenticado?}
+  B -->|Não| C[Rejeitar pedido]
+  B -->|Sim| D[Listar produtos do produtor e AMAP autorizados]
+  D --> E[Criar ou editar produto]
+  E --> F[Carregar e validar fotografia]
+  F --> G[Introduzir descrição, unidade, preço de referência e tipo]
+  G --> H{Composto?}
+  H -->|Sim| I[Selecionar produtos simples próprios e quantidades opcionais]
+  H -->|Não| J[Guardar]
+  I --> J
+  J --> K{Campos, propriedade, referências e versão válidos?}
+  K -->|Não| L[Mostrar erro traduzido; preservar formulário]
+  L --> E
+  K -->|Sim| M[Persistir produto e incrementar versão ao editar]
+  M --> D

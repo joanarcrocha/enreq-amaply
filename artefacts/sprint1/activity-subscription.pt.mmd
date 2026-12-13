@@ -1,0 +1,17 @@
+flowchart TD
+  A[Abrir ofertas disponíveis] --> B{Co-produtor autenticado?}
+  B -->|Não| C[Rejeitar 401 ou 403]
+  B -->|Sim| D[Listar ofertas publicadas da própria AMAP]
+  D --> E[Escolher oferta, quantidades por produto e data de entrega, forma de pagamento e prestações]
+  E --> F{Oferta na própria AMAP e período aberto hoje?}
+  F -->|Não| G[Rejeitar 404 ou 409]
+  F -->|Sim| H{Produtos, datas, forma e prestações oferecidos, sem duplicados, quantidades acima de zero?}
+  H -->|Não| I[Rejeitar 422 e mostrar o erro]
+  H -->|Sim| J[Copiar os preços unitários da oferta e calcular o total]
+  J --> K{Já subscreveu esta oferta?}
+  K -->|Sim| L[Rejeitar 409 already_subscribed]
+  K -->|Não| M[Guardar a subscrição, única por oferta e co-produtor]
+  M --> N[Publicar uma alocação por produto e data de entrega para a US6 e a US5]
+  N --> O{Alocações guardadas?}
+  O -->|Não| P[Remover subscrição e alocações, indicar erro]
+  O -->|Sim| Q[Mostrar a subscrição com o total]

@@ -1,0 +1,16 @@
+flowchart TD
+  A[Open Offers] --> B{Authenticated producer of the AMAP?}
+  B -->|No| C[Reject 401 or 403]
+  B -->|Yes| D[Load open periods of the AMAP, own catalogue and own offers]
+  D --> E[Choose period, collection point, products with price and delivery dates, payment methods and instalment options]
+  E --> F{Period of the AMAP and not ended?}
+  F -->|No| G[Reject 404 period_not_found or 409 period_closed]
+  F -->|Yes| H{Each product in own catalogue, same version, dates of the period, no duplicates?}
+  H -->|No| I[Reject 422 or 409 stale_product and refresh the catalogue]
+  H -->|Yes| J[Copy a snapshot of each catalogue product into the offer]
+  J --> K{Publish now?}
+  K -->|No| L[Save as draft, hidden from co-producers]
+  L --> M[Producer publishes the draft later]
+  K -->|Yes| N[Save as published]
+  M --> N
+  N --> O[Co-producers see the offer in US4 and can subscribe]
