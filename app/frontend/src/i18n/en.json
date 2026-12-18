@@ -1,7 +1,18 @@
 {
-  "common": { "logout": "Sign out", "open": "Open", "language": "Language" },
-  "roles": { "producer": "Producer", "coproducer": "Co-producer", "coordinator": "AMAP manager" },
-  "context": { "label": "Acting as", "none": "No AMAP" },
+  "common": {
+    "logout": "Sign out",
+    "open": "Open",
+    "language": "Language"
+  },
+  "roles": {
+    "producer": "Producer",
+    "coproducer": "Co-producer",
+    "coordinator": "AMAP manager"
+  },
+  "context": {
+    "label": "Acting as",
+    "none": "No AMAP"
+  },
   "login": {
     "title": "Fresh food, fairly shared.",
     "subtitle": "Sign in to manage your AMAP.",
@@ -74,7 +85,7 @@
     "photo": "Product photograph",
     "photoHint": "JPEG, PNG or WebP, up to 5 MB and 20 megapixels.",
     "components": "Reference composition",
-    "compositionHint": "Select simple products. Quantities are optional for seasonal baskets. The reference price is entered separately.",
+    "compositionHint": "Edit the products and amounts as the season changes. Each component can have an exact quantity, an approximate range, or an unspecified amount. The reference price is entered separately.",
     "noComponents": "Create simple products first to add components. A seasonal basket can have variable contents.",
     "quantity": "Reference quantity (optional)",
     "variable": "Variable",
@@ -101,7 +112,13 @@
       "invalid_component": "A component is unavailable or has an incompatible unit. Reload the catalogue.",
       "component_in_use": "This product is used in a composite. Its type and delivery unit cannot be changed.",
       "stale_product": "This product has changed. Cancel and reload the catalogue before editing again."
-    }
+    },
+    "quantityMode": "Quantity type",
+    "exact": "Exact quantity",
+    "range": "Approximate range",
+    "quantity_min": "Minimum",
+    "quantity_max": "Maximum",
+    "rangeDisplay": "Approximately {{min}}–{{max}} {{unit}}"
   },
   "delivery": {
     "subtitle": "Record actual quantities without changing the original subscription.",

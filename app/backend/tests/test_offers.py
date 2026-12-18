@@ -166,3 +166,16 @@ def test_visibility_producer_sees_own_coordinator_sees_all(env):
     assert env.client.post("/api/offers", json=body(env)).status_code == 403
     env.login(Role.coproducer, env.clara, "Clara")
     assert env.client.get("/api/offers").status_code == 403
+
+
+def test_basket_range_snapshot_survives_later_catalogue_changes(env):
+    component = {"product_id": "carrots", "quantity": None,
+                 "quantity_min": "0.75", "quantity_max": "1.25", "unit": "kg"}
+    env.run(env.db.products.update_one({"_id": "basket"}, {"$set": {"components": [component]}}))
+    saved = create(env, items=[{"product_id": "basket", "product_version": 1,
+                              "delivery_dates": ["2027-01-15"]}]).json()
+    assert saved["items"][0]["components"][0]["quantity_min"] == "0.75"
+    env.run(env.db.products.update_one({"_id": "basket"}, {"$set": {
+        "components": [{**component, "quantity_min": "2", "quantity_max": "3"}], "version": 2}}))
+    historical = env.client.get('/api/offers/' + saved["id"]).json()
+    assert historical["items"][0]["components"][0]["quantity_max"] == "1.25"

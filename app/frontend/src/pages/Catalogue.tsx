@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, ApiError } from "../lib/api";
-import { Product, ProductInput, Unit, UNITS } from "../lib/catalogue";
+import { Component, Product, ProductInput, Unit, UNITS } from "../lib/catalogue";
 
 const empty = (): ProductInput => ({ kind: "simple", name: "", description: "", image_path: "",
   delivery_unit: "unit", reference_price: { amount: "", currency: "EUR" }, components: [] });
@@ -61,6 +61,10 @@ export default function Catalogue() {
     finally { setBusy(false); }
   };
   const money = (p: Product) => new Intl.NumberFormat(i18n.language, { style: "currency", currency: p.reference_price.currency }).format(Number(p.reference_price.amount));
+  const number = (value: string) => new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 3 }).format(Number(value));
+  const composition = (c: Component) => c.quantity_min != null && c.quantity_max != null
+    ? t("catalogue.rangeDisplay", { min: number(c.quantity_min), max: number(c.quantity_max), unit: t(`catalogue.units.${c.unit}`) })
+    : c.quantity != null ? `${number(c.quantity)} ${t(`catalogue.units.${c.unit}`)}` : t("catalogue.variable");
   return <>
     <div className="hero catalogue-heading"><div><h1>{t("modules.catalogue.title")}</h1><p>{t("catalogue.subtitle")}</p></div>
       <div className="catalogue-actions"><button className="btn btn-ghost" disabled={visible || loading} onClick={() => { setError(""); void load(); }}>{t("catalogue.refresh")}</button>
@@ -84,10 +88,16 @@ export default function Catalogue() {
             {products.filter(p => p.kind === "simple" && p.id !== editing?.id).length === 0 && <p>{t("catalogue.noComponents")}</p>}
             {products.filter(p => p.kind === "simple" && p.id !== editing?.id).map(p => {
               const component = form.components.find(c => c.product_id === p.id);
+              const mode = component?.quantity_min != null || component?.quantity_max != null ? "range" : component?.quantity != null ? "exact" : "variable";
+              const update = (patch: Partial<Component>) => setForm(f => ({ ...f, components: f.components.map(c => c.product_id === p.id ? { ...c, ...patch } : c) }));
               return <div key={p.id} className="catalogue-component"><label><input type="checkbox" checked={!!component} onChange={e => setForm({ ...form, components: e.target.checked
                 ? [...form.components, { product_id: p.id, quantity: null, unit: p.delivery_unit }]
                 : form.components.filter(c => c.product_id !== p.id) })} /> {p.name}</label>
-                {component && <label className="field">{t("catalogue.quantity")} ({t(`catalogue.units.${p.delivery_unit}`)})<input type="number" min="0.001" max="999999999.999" step="0.001" value={component.quantity ?? ""} placeholder={t("catalogue.variable")} onChange={e => setForm({ ...form, components: form.components.map(c => c.product_id === p.id ? { ...c, quantity: e.target.value || null } : c) })} /></label>}</div>;
+                {component && <div className="catalogue-quantity"><label className="field">{t("catalogue.quantityMode")} — {p.name}<select aria-label={`${t("catalogue.quantityMode")} — ${p.name}`} value={mode} onChange={e => update({ quantity: e.target.value === "exact" ? "1" : null, quantity_min: e.target.value === "range" ? "0.5" : null, quantity_max: e.target.value === "range" ? "1" : null })}>
+                  <option value="variable">{t("catalogue.variable")}</option><option value="exact">{t("catalogue.exact")}</option><option value="range">{t("catalogue.range")}</option></select></label>
+                  {mode === "exact" && <label className="field">{t("catalogue.quantity")} ({t(`catalogue.units.${p.delivery_unit}`)})<input required type="number" min="0.001" max="999999999.999" step="0.001" value={component.quantity ?? ""} onChange={e => update({ quantity: e.target.value })} /></label>}
+                  {mode === "range" && <div className="catalogue-range">{(["quantity_min", "quantity_max"] as const).map(field => <label className="field" key={field}>{t(`catalogue.${field}`)} ({t(`catalogue.units.${p.delivery_unit}`)})<input required type="number" min={field === "quantity_max" ? component.quantity_min || "0.001" : "0.001"} max="999999999.999" step="0.001" value={component[field] ?? ""} onChange={e => update({ [field]: e.target.value })} /></label>)}</div>}
+                </div>}</div>;
             })}</div>}
           <div className="catalogue-actions catalogue-wide"><button className="btn" type="submit">{t("catalogue.save")}</button><button type="button" className="btn btn-ghost" onClick={() => { setVisible(false); setError(""); }}>{t("catalogue.cancel")}</button></div>
         </fieldset>
@@ -98,7 +108,7 @@ export default function Catalogue() {
       <div className="grid">{products.map(p => <article key={p.id} className="glass catalogue-card"><img src={p.image_path} alt={p.name} /><div>
         <span className="badge">{t(`catalogue.${p.kind}`)}</span><h2>{p.name}</h2><p>{p.description}</p>
         <strong>{money(p)} / {t(`catalogue.units.${p.delivery_unit}`)}</strong>
-        {p.kind === "composite" && <ul>{p.components.map(c => <li key={c.product_id}>{products.find(x => x.id === c.product_id)?.name ?? c.product_id} — {c.quantity === null ? t("catalogue.variable") : `${new Intl.NumberFormat(i18n.language).format(Number(c.quantity))} ${t(`catalogue.units.${c.unit}`)}`}</li>)}</ul>}
+        {p.kind === "composite" && <ul>{p.components.map(c => <li key={c.product_id}>{products.find(x => x.id === c.product_id)?.name ?? c.product_id} — {composition(c)}</li>)}</ul>}
         <button className="btn btn-ghost" disabled={visible || busy || uploading} onClick={() => start(p)}>{t("catalogue.edit")}</button>
       </div></article>)}</div>}
   </>;

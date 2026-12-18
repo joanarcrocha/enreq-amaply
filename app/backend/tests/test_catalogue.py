@@ -89,7 +89,7 @@ def test_composite_reference_and_independent_sale(client):
     simple = create(client)
     component = {"product_id": simple["id"], "quantity": "1.125", "unit": "kg"}
     basket = create(client, name="Cabaz", kind="composite", delivery_unit="basket", components=[component])
-    assert basket["components"] == [component]
+    assert basket["components"] == [{**component, "quantity_min": None, "quantity_max": None}]
     assert basket["reference_price"]["amount"] == "2.35"  # never summed from components
     assert len(client.get("/api/catalogue").json()["items"]) == 2
     for patch in [{"kind": "composite"}, {"delivery_unit": "unit"}]:
@@ -127,3 +127,32 @@ def test_photos_validated_reencoded_and_served(client):
     assert photo.headers["content-type"] == "image/webp"
     assert client.post("/api/catalogue/images", content=b"not an image").status_code == 422
     assert client.post("/api/catalogue/images", content=b"x" * (5 * 1024 * 1024 + 1)).status_code == 413
+
+
+def test_seasonal_basket_ranges_and_edits(client):
+    simple = create(client)
+    component = {"product_id": simple["id"], "quantity": None,
+                 "quantity_min": "0.75", "quantity_max": "1.25", "unit": "kg"}
+    basket = create(client, kind="composite", components=[component])
+    assert basket["components"] == [component]
+    changed = client.patch(f'/api/catalogue/{basket["id"]}', json={"expected_version": 1,
+        "components": [{**component, "quantity_min": "1", "quantity_max": "2"}]})
+    assert changed.status_code == 200
+    assert changed.json()["version"] == 2
+    saved = client.get(f'/api/catalogue/{basket["id"]}').json()
+    assert saved["components"][0]["quantity_max"] == "2"
+    exact = {**component, "quantity": "1.5", "quantity_min": None, "quantity_max": None}
+    assert client.patch(f'/api/catalogue/{basket["id"]}', json={"expected_version": 2, "components": [exact]}).status_code == 200
+
+
+@pytest.mark.parametrize("patch", [{"quantity_min": "2", "quantity_max": "1"},
+    {"quantity_min": "1"}, {"quantity_max": "2"},
+    {"quantity_min": "0", "quantity_max": "1"},
+    {"quantity_min": "-1", "quantity_max": "1"},
+    {"quantity_min": "1.1234", "quantity_max": "2"},
+    {"quantity_min": "NaN", "quantity_max": "2"},
+    {"quantity": "1", "quantity_min": "1", "quantity_max": "2"}])
+def test_invalid_component_ranges_rejected(client, patch):
+    simple = create(client)
+    component = {"product_id": simple["id"], "quantity": None, "unit": "kg", **patch}
+    assert client.post("/api/catalogue", json=product(client, kind="composite", components=[component])).status_code == 422

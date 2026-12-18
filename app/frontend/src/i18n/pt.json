@@ -1,7 +1,18 @@
 {
-  "common": { "logout": "Terminar sessão", "open": "Abrir", "language": "Idioma" },
-  "roles": { "producer": "Produtor", "coproducer": "Co-produtor", "coordinator": "Gestor da AMAP" },
-  "context": { "label": "A atuar como", "none": "Sem AMAP" },
+  "common": {
+    "logout": "Terminar sessão",
+    "open": "Abrir",
+    "language": "Idioma"
+  },
+  "roles": {
+    "producer": "Produtor",
+    "coproducer": "Co-produtor",
+    "coordinator": "Gestor da AMAP"
+  },
+  "context": {
+    "label": "A atuar como",
+    "none": "Sem AMAP"
+  },
   "login": {
     "title": "Alimentos frescos, partilhados com justiça.",
     "subtitle": "Inicie sessão para gerir a sua AMAP.",
@@ -74,7 +85,7 @@
     "photo": "Fotografia do produto",
     "photoHint": "JPEG, PNG ou WebP, até 5 MB e 20 megapíxeis.",
     "components": "Composição de referência",
-    "compositionHint": "Selecione produtos simples. Quantidades opcionais para cabazes sazonais. O preço de referência é introduzido separadamente.",
+    "compositionHint": "Edite os produtos e quantidades ao longo da época. Cada componente pode ter quantidade exata, intervalo aproximado ou quantidade não especificada. O preço de referência é introduzido separadamente.",
     "noComponents": "Crie produtos simples para adicionar componentes. Um cabaz sazonal pode ter conteúdo variável.",
     "quantity": "Quantidade de referência (opcional)",
     "variable": "Variável",
@@ -101,7 +112,13 @@
       "invalid_component": "Um componente não está disponível ou tem unidade incompatível. Recarregue o catálogo.",
       "component_in_use": "Este produto é usado num composto. Não pode alterar o tipo nem a unidade.",
       "stale_product": "Este produto foi alterado. Cancele e recarregue o catálogo antes de editar novamente."
-    }
+    },
+    "quantityMode": "Tipo de quantidade",
+    "exact": "Quantidade exata",
+    "range": "Intervalo aproximado",
+    "quantity_min": "Mínimo",
+    "quantity_max": "Máximo",
+    "rangeDisplay": "Aproximadamente {{min}}–{{max}} {{unit}}"
   },
   "delivery": {
     "subtitle": "Registe quantidades reais sem alterar a subscrição original.",

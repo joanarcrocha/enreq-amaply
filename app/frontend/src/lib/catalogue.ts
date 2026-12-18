@@ -1,6 +1,7 @@
 export const UNITS = ["kg", "g", "l", "ml", "unit", "basket"] as const;
 export type Unit = typeof UNITS[number];
-export interface Component { product_id: string; quantity: string | null; unit: Unit }
+export interface Component { product_id: string; quantity: string | null; unit: Unit;
+  quantity_min?: string | null; quantity_max?: string | null }
 export interface ProductInput {
   kind: "simple" | "composite";
   name: string;

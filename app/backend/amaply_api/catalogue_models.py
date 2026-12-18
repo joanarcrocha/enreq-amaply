@@ -15,7 +15,20 @@ class Price(StrictModel):
 class Component(StrictModel):
     product_id: str
     quantity: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=3)
+    quantity_min: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=3)
+    quantity_max: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=3)
     unit: Unit
+
+    @model_validator(mode="after")
+    def quantity_range(self):
+        if (self.quantity_min is None) != (self.quantity_max is None):
+            raise ValueError("both_range_bounds_required")
+        if self.quantity_min is not None:
+            if self.quantity is not None:
+                raise ValueError("exact_quantity_or_range")
+            if self.quantity_min > self.quantity_max:
+                raise ValueError("range_min_exceeds_max")
+        return self
 
 class ProductIn(StrictModel):
     kind: Literal["simple", "composite"]

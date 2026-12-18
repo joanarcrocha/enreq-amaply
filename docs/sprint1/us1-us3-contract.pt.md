@@ -132,3 +132,7 @@ Após implementar: criar/listar/consultar produto simples e composto; selecionar
 ## Verificação Atlas posterior (12 de dezembro de 2026)
 
 US1 e US6 passaram verificação Atlas real, incluindo preservação do preço acordado, registo de entrega e repetição segura, sem alterações de código específicas para Atlas. Substitui declarações anteriores de ausência de verificação real. Ver [registo US7](us7-kpi-contract.pt.md) para âmbito, comandos, limpeza e limitações. Credenciais locais e ignoradas.
+
+## Quantidades sazonais dos cabazes (18 de dezembro de 2026)
+
+Fonte: feedback de produtor fornecido por Bendik nesta sessão. Componentes do cabaz continuam editáveis: alterar quantidades exatas, adicionar/remover produtos ou selecionar intervalo aproximado. Cada componente aceita strings decimais opcionais `quantity_min` e `quantity_max`, além de `quantity`. Usar quantidade exata positiva, ambos os limites positivos com mínimo ≤ máximo, ou todos null para composição não especificada. Quantidade exata e intervalo não podem coexistir. Mantêm-se precisão de três casas e validação de unidades. Produtos existentes não exigem migração. Intervalos são estimativas, não garantias de entrega, e não calculam o preço de referência. Edições incrementam versão; snapshots de ofertas/subscrições existentes mantêm-se. US3 já copia dicionários de componentes, incluindo intervalos. Composição por entrega de ofertas já publicadas é separada desta alteração de catálogo. Testes API e browser cobrem criar/editar/recarregar intervalos e rejeitar intervalos inválidos.
